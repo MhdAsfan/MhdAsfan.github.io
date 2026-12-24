@@ -1,277 +1,1284 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Muhammed Asfan | Portfolio</title>
-  <style>
-    :root {
-      --accent: #1db954;
-      --bg: #121212;
-      --card-bg: #1e1e1e;
-      --text: #f0f0f0;
-      --muted: #999;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description" content="Muhammed Asfan - Cybersecurity Researcher specializing in VAPT, Web Application Security, API Security and Vulnerability Research.">
+
+<meta name="keywords" content="Muhammed Asfan, Cybersecurity Researcher, VAPT, Penetration Testing, Application Security, Bug Bounty">
+
+<meta name="author" content="Muhammed Asfan">
+
+<title>Muhammed Asfan | Cybersecurity Researcher</title>
+
+<style>
+
+:root {
+    --bg: #080b0a;
+    --surface: #101512;
+    --card: #121a15;
+    --border: #202b23;
+    --accent: #7cff9b;
+    --accent-dark: #39c76a;
+    --text: #e9f0eb;
+    --muted: #8c9990;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Inter, "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* NAVIGATION */
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(8,11,10,.92);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border);
+}
+
+.nav-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 0;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--accent);
+}
+
+.logo span {
+    color: white;
+}
+
+.nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--muted);
+    font-size: 14px;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--accent);
+}
+
+/* HERO */
+
+.hero {
+    min-height: 620px;
+    display: flex;
+    align-items: center;
+    padding: 90px 0;
+    background:
+    radial-gradient(circle at 80% 40%, rgba(57,199,106,.10), transparent 35%);
+}
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    border: 1px solid var(--border);
+    padding: 7px 14px;
+    border-radius: 30px;
+    color: var(--accent);
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--accent);
+}
+
+.hero h1 {
+    font-size: clamp(40px, 7vw, 75px);
+    line-height: 1.12;
+    letter-spacing: -3px;
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: var(--accent);
+}
+
+.hero h2 {
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+.typing {
+    color: var(--accent);
+}
+
+.hero p {
+    max-width: 680px;
+    color: var(--muted);
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.btn {
+    padding: 12px 23px;
+    border-radius: 7px;
+    font-weight: 600;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: #08100a;
+}
+
+.btn-primary:hover {
+    background: white;
+    transform: translateY(-3px);
+}
+
+.btn-outline {
+    border: 1px solid var(--border);
+    color: var(--text);
+}
+
+.btn-outline:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+/* GENERAL SECTIONS */
+
+section {
+    padding: 85px 0;
+    border-top: 1px solid rgba(255,255,255,.04);
+}
+
+.section-label {
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.section-title {
+    font-size: 34px;
+    margin-bottom: 35px;
+    letter-spacing: -1px;
+}
+
+.section-title span {
+    color: var(--accent);
+}
+
+/* ABOUT */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 35px;
+}
+
+.about-text {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.about-text p {
+    margin-bottom: 17px;
+}
+
+.info-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 25px;
+}
+
+.info-card div {
+    margin-bottom: 17px;
+}
+
+.info-card div:last-child {
+    margin-bottom: 0;
+}
+
+.info-card small {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.info-card strong {
+    font-size: 14px;
+}
+
+/* SKILLS */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.skill-card {
+    padding: 25px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    border-radius: 12px;
+    transition: .3s;
+}
+
+.skill-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+}
+
+.skill-card h3 {
+    color: var(--accent);
+    font-size: 17px;
+    margin-bottom: 15px;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tags span {
+    background: #1a251e;
+    color: #b6c5ba;
+    border: 1px solid #27362b;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+}
+
+/* EXPERIENCE */
+
+.timeline {
+    border-left: 1px solid var(--border);
+    padding-left: 30px;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 35px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 24px;
+    border-radius: 10px;
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -37px;
+    top: 27px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+.timeline-item h3 {
+    font-size: 19px;
+    margin-bottom: 5px;
+}
+
+.timeline-item .company {
+    color: var(--accent);
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.timeline-item p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* ACHIEVEMENTS */
+
+.achievement-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.achievement {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 25px;
+    transition: .3s;
+}
+
+.achievement:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+}
+
+.achievement h3 {
+    color: var(--accent);
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+
+.achievement p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* CERTIFICATIONS */
+
+.cert-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 13px;
+}
+
+.cert {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 17px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.cert::before {
+    content: "✓";
+    color: var(--accent);
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+/* PROJECTS */
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.project {
+    padding: 25px;
+    border-radius: 12px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    transition: .3s;
+}
+
+.project:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+}
+
+.project h3 {
+    color: var(--accent);
+    margin-bottom: 12px;
+}
+
+.project p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.project a {
+    font-size: 13px;
+    color: var(--accent);
+}
+
+/* EDUCATION */
+
+.education-card {
+    background: var(--card);
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.education-card h3 {
+    font-size: 18px;
+}
+
+.education-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* CONTACT */
+
+.contact-box {
+    text-align: center;
+    background: linear-gradient(135deg,#14231a,#101512);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 55px 20px;
+}
+
+.contact-box h2 {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.contact-box p {
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+.socials {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.socials a {
+    color: var(--muted);
+    font-size: 14px;
+    transition: .3s;
+}
+
+.socials a:hover {
+    color: var(--accent);
+}
+
+/* FOOTER */
+
+footer {
+    padding: 25px 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* SCROLL BUTTON */
+
+#topBtn {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    display: none;
+    background: var(--accent);
+    color: #080b0a;
+    border: none;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* ANIMATION */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: .7s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* MOBILE */
+
+@media(max-width:768px) {
+
+    .nav-links {
+        gap: 12px;
     }
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      scroll-behavior: smooth;
+    .nav-links a {
+        font-size: 11px;
     }
 
-    body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
+    .about-grid,
+    .skills-grid,
+    .achievement-grid,
+    .project-grid,
+    .cert-list {
+        grid-template-columns: 1fr;
     }
 
-    .container {
-      max-width: 850px;
-      margin: 40px auto;
-      padding: 30px 25px;
-      background: var(--card-bg);
-      border-radius: 15px;
-      box-shadow: 0 0 20px rgba(0, 0, 0, 0.4);
-      position: relative;
+    .hero h1 {
+        letter-spacing: -2px;
     }
 
-    header {
-      text-align: center;
-      margin-bottom: 30px;
+    .section-title {
+        font-size: 28px;
     }
 
-    h1 {
-      font-size: 2.7rem;
-      margin-bottom: 10px;
-      color: var(--accent);
-      animation: glow 2s ease-in-out infinite alternate;
+    section {
+        padding: 60px 0;
+    }
+}
+
+@media(max-width:450px) {
+
+    .nav-content {
+        flex-direction: column;
+        gap: 12px;
     }
 
-    @keyframes glow {
-      from {
-        text-shadow: 0 0 10px #1db954;
-      }
-      to {
-        text-shadow: 0 0 20px #21e065;
-      }
+    .nav-links {
+        gap: 15px;
     }
 
-    #typing {
-      font-size: 1rem;
-      color: var(--muted);
-      height: 1.2rem;
+    .nav-links a {
+        font-size: 10px;
     }
 
-    h2 {
-      color: var(--accent);
-      font-size: 1.4rem;
-      border-bottom: 2px solid var(--accent);
-      display: inline-block;
-      margin-bottom: 15px;
+    .hero {
+        min-height: 550px;
     }
 
-    a {
-      color: var(--accent);
-      text-decoration: none;
-      transition: all 0.3s ease;
-    }
+}
 
-    a:hover {
-      color: #21e065;
-      text-decoration: underline;
-      cursor: pointer;
-    }
-
-    .section {
-      margin-bottom: 40px;
-    }
-
-    .skills ul {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding: 0;
-      list-style: none;
-    }
-
-    .skills li {
-      background: var(--accent);
-      color: var(--bg);
-      padding: 6px 14px;
-      border-radius: 20px;
-      font-weight: 600;
-      font-size: 14px;
-    }
-
-    .projects ul {
-      list-style: none;
-      padding-left: 0;
-    }
-
-    .projects li {
-      margin-bottom: 20px;
-      background: #292929;
-      padding: 15px;
-      border-left: 4px solid var(--accent);
-      border-radius: 8px;
-      transition: all 0.3s ease;
-    }
-
-    .projects li:hover {
-      transform: translateY(-2px);
-      background: #333;
-    }
-
-    footer {
-      text-align: center;
-      font-size: 14px;
-      color: var(--muted);
-      margin-top: 30px;
-    }
-
-    #topBtn {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      background: var(--accent);
-      color: var(--bg);
-      padding: 10px 15px;
-      border: none;
-      border-radius: 30px;
-      font-weight: bold;
-      font-size: 14px;
-      cursor: pointer;
-      display: none;
-      box-shadow: 0 0 10px var(--accent);
-    }
-
-    #topBtn:hover {
-      background: #21e065;
-    }
-
-    @media (max-width: 600px) {
-      .container {
-        margin: 20px;
-        padding: 20px 15px;
-      }
-
-      h1 {
-        font-size: 2rem;
-      }
-
-      h2 {
-        font-size: 1.2rem;
-      }
-
-      .skills li {
-        font-size: 13px;
-        padding: 5px 12px;
-      }
-    }
-  </style>
+</style>
 </head>
+
 <body>
-  <div class="container">
-    <header>
-      <h1>Muhammed Asfan</h1>
-      <div id="typing"></div>
-      <p><a href="mailto:muhammedasfan.p@gmail.com">muhammedasfan.p@gmail.com</a></p>
-    </header>
 
-    <section class="section about">
-      <h2>About Me</h2>
-      <p>
-        I'm a cybersecurity student passionate about ethical hacking, secure development, and the future of decentralized tech. Whether it's a bug bounty, CTF, or full-stack app—I'm all in on building and breaking for a better web.
-      </p>
-    </section>
+<!-- NAVIGATION -->
 
-    <section class="section skills">
-      <h2>Skills</h2>
-      <ul>
-        <li>Python</li>
-        <li>JavaScript</li>
-        <li>C++</li>
-        <li>HTML & CSS</li>
-        <li>React</li>
-        <li>Node.js</li>
-        <li>PostgreSQL</li>
-        <li>Penetration Testing</li>
-        <li>Nmap</li>
-        <li>Burp Suite</li>
-      </ul>
-    </section>
+<nav>
+<div class="container nav-content">
 
-    <section class="section projects">
-      <h2>Projects</h2>
-      <ul>
-        <li>
-          <a href="https://github.com/MhdAsfan/bugbounty-toolkit" target="_blank" rel="noopener">
-            Bug Bounty Toolkit
-          </a><br>
-          Automated recon and vulnerability scanning tools for bug bounty and pentest workflows.
-        </li>
-        <li>
-          <a href="https://github.com/MhdAsfan/ctf-challenges" target="_blank" rel="noopener">
-            CTF Challenges
-          </a><br>
-          Writeups and solutions to Capture The Flag challenges from platforms like TryHackMe & HTB.
-        </li>
-      </ul>
-    </section>
+<a href="#" class="logo">AS<span>FAN.</span></a>
 
-    <section class="section contact">
-      <h2>Contact Me</h2>
-      <p>You can reach me anytime at <a href="mailto:muhammedasfan.p@gmail.com">muhammedasfan.p@gmail.com</a> — open to collaborations, internships, or just a friendly chat!</p>
-    </section>
+<ul class="nav-links">
+<li><a href="#about">About</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#experience">Experience</a></li>
+<li><a href="#achievements">Achievements</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
 
-    <footer>
-      <p>© 2025 Muhammed Asfan. All rights reserved.</p>
-    </footer>
-  </div>
+</div>
+</nav>
 
-  <button id="topBtn" onclick="scrollToTop()">↑ Top</button>
 
-  <script>
-    // Typing Effect
-    const phrases = [
-      "Cybersecurity Enthusiast",
-      "Full-Stack Developer",
-      "Bug Bounty Hunter",
-      "Learning. Hacking. Building."
-    ];
-    let i = 0, j = 0, current = [], isDeleting = false;
+<!-- HERO -->
 
-    function loop() {
-      document.getElementById("typing").innerText = current.join("");
-      if (!isDeleting && j < phrases[i].length) {
-        current.push(phrases[i][j]);
-        j++;
-      } else if (isDeleting && j > 0) {
-        current.pop();
-        j--;
-      } else if (!isDeleting && j === phrases[i].length) {
-        isDeleting = true;
-        setTimeout(loop, 1200);
-        return;
-      } else if (isDeleting && j === 0) {
-        isDeleting = false;
-        i = (i + 1) % phrases.length;
-      }
-      setTimeout(loop, isDeleting ? 40 : 80);
+<header class="hero">
+<div class="container">
+
+<div class="status">
+<span class="status-dot"></span>
+Cybersecurity Researcher
+</div>
+
+<h1>Muhammed<br><span>Asfan.</span></h1>
+
+<h2>
+Cybersecurity Researcher |
+<span class="typing" id="typing"></span>
+</h2>
+
+<p>
+I explore the security of web applications and APIs,
+identify vulnerabilities, and investigate real-world
+security weaknesses. My interests lie in application
+security, penetration testing, access control, and
+vulnerability research.
+</p>
+
+<div class="buttons">
+
+<a href="#about" class="btn btn-primary">
+Explore My Work →
+</a>
+
+<a href="mailto:muhammedasfan.p@gmail.com"
+class="btn btn-outline">
+Get In Touch
+</a>
+
+<a href="https://mhdasfan.vercel.app/"
+class="btn btn-outline">
+Portfolio
+</a>
+
+</div>
+
+</div>
+</header>
+
+
+<!-- ABOUT -->
+
+<section id="about">
+<div class="container reveal">
+
+<div class="section-label">01 / Introduction</div>
+
+<h2 class="section-title">About <span>Me</span></h2>
+
+<div class="about-grid">
+
+<div class="about-text">
+
+<p>
+I'm Muhammed Asfan, a Computer Science graduate and
+Cybersecurity Researcher interested in identifying
+and understanding security vulnerabilities in modern
+web applications and APIs.
+</p>
+
+<p>
+My primary focus is application security, web and API
+penetration testing, vulnerability research, and
+access control testing. I enjoy investigating how
+authentication, authorization, sessions, and business
+logic can fail in real-world applications.
+</p>
+
+<p>
+I continuously improve my practical skills through
+authorized security research, bug bounty programs,
+CTF environments, and hands-on security labs.
+</p>
+
+<p>
+My approach is simple: understand the application,
+identify the trust boundaries, validate security
+assumptions, and demonstrate impact with clear evidence.
+</p>
+
+</div>
+
+<div class="info-card">
+
+<div>
+<small>Name</small>
+<strong>Muhammed Asfan P</strong>
+</div>
+
+<div>
+<small>Education</small>
+<strong>BSc Computer Science</strong>
+</div>
+
+<div>
+<small>Specialization</small>
+<strong>Application Security & VAPT</strong>
+</div>
+
+<div>
+<small>Location</small>
+<strong>India</strong>
+</div>
+
+<div>
+<small>Interests</small>
+<strong>Web Security, API Security, Vulnerability Research</strong>
+</div>
+
+<div>
+<small>Email</small>
+<strong>muhammedasfan.p@gmail.com</strong>
+</div>
+
+</div>
+
+</div>
+</div>
+</section>
+
+
+<!-- SKILLS -->
+
+<section id="skills">
+<div class="container reveal">
+
+<div class="section-label">02 / Expertise</div>
+
+<h2 class="section-title">Technical <span>Skills</span></h2>
+
+<div class="skills-grid">
+
+<div class="skill-card">
+<h3>Application Security</h3>
+<div class="tags">
+<span>Web Pentesting</span>
+<span>API Security</span>
+<span>VAPT</span>
+<span>OWASP Top 10</span>
+<span>Burp Suite</span>
+<span>HTTP Analysis</span>
+<span>Vulnerability Assessment</span>
+</div>
+</div>
+
+<div class="skill-card">
+<h3>Security Research</h3>
+<div class="tags">
+<span>IDOR / BOLA</span>
+<span>Broken Access Control</span>
+<span>Authentication</span>
+<span>Authorization</span>
+<span>Privilege Escalation</span>
+<span>Business Logic</span>
+<span>Session Management</span>
+<span>SQL Injection</span>
+<span>XSS</span>
+</div>
+</div>
+
+<div class="skill-card">
+<h3>Security Tools</h3>
+<div class="tags">
+<span>Burp Suite</span>
+<span>Nmap</span>
+<span>Subfinder</span>
+<span>FFUF</span>
+<span>OWASP ZAP</span>
+<span>Browser DevTools</span>
+<span>Linux</span>
+</div>
+</div>
+
+<div class="skill-card">
+<h3>Programming</h3>
+<div class="tags">
+<span>Python</span>
+<span>JavaScript</span>
+<span>Java</span>
+<span>HTML</span>
+<span>CSS</span>
+<span>SQL</span>
+<span>Express.js</span>
+</div>
+</div>
+
+<div class="skill-card">
+<h3>Testing & Development</h3>
+<div class="tags">
+<span>Selenium</span>
+<span>JMeter</span>
+<span>REST APIs</span>
+<span>React</span>
+<span>PostgreSQL</span>
+<span>Git</span>
+<span>Docker</span>
+</div>
+</div>
+
+<div class="skill-card">
+<h3>Research Platforms</h3>
+<div class="tags">
+<span>HackerOne</span>
+<span>TryHackMe</span>
+<span>PortSwigger Academy</span>
+<span>Hack The Box</span>
+<span>PicoCTF</span>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+
+<!-- EXPERIENCE -->
+
+<section id="experience">
+<div class="container reveal">
+
+<div class="section-label">03 / Career</div>
+
+<h2 class="section-title">Experience & <span>Research</span></h2>
+
+<div class="timeline">
+
+<div class="timeline-item">
+
+<h3>Independent Security Researcher</h3>
+
+<div class="company">
+Bug Bounty & Vulnerability Research | 2024 – Present
+</div>
+
+<p>
+Conduct authorized security research on web applications
+and APIs. Investigate authentication and authorization
+weaknesses, IDOR/BOLA, broken access control, privilege
+escalation, session management, and business logic
+vulnerabilities.
+
+Document findings with reproducible proof of concepts,
+technical evidence, and security impact.
+</p>
+
+</div>
+
+<div class="timeline-item">
+
+<h3>Associate</h3>
+
+<div class="company">
+Tata Consultancy Services | March 2026 – November 2026
+</div>
+
+<p>
+Worked through application development and testing
+training involving Java, Python, Selenium, JMeter,
+React, Express.js, PostgreSQL, Git, and Docker.
+
+Developed practical exposure to application testing,
+REST API workflows, HTTP request/response analysis,
+and authentication and authorization concepts.
+</p>
+
+</div>
+
+<div class="timeline-item">
+
+<h3>Python Django Trainee</h3>
+
+<div class="company">
+Bluegen | December 2023
+</div>
+
+<p>
+Gained practical exposure to Python, Django,
+PostgreSQL, and backend application development.
+</p>
+
+</div>
+
+</div>
+</div>
+</section>
+
+
+<!-- ACHIEVEMENTS -->
+
+<section id="achievements">
+<div class="container reveal">
+
+<div class="section-label">04 / Recognition</div>
+
+<h2 class="section-title">Achievements & <span>Recognition</span></h2>
+
+<div class="achievement-grid">
+
+<div class="achievement">
+
+<h3>NASA Hall of Fame</h3>
+
+<p>
+Recognized for responsible security disclosure
+and security research contributions.
+</p>
+
+</div>
+
+<div class="achievement">
+
+<h3>AWS Recognition</h3>
+
+<p>
+Security research recognition and Hall of Fame
+acknowledgment.
+</p>
+
+</div>
+
+<div class="achievement">
+
+<h3>CVE-2026-27946</h3>
+
+<p>
+Published vulnerability identifier associated
+with security research.
+</p>
+
+</div>
+
+</div>
+</div>
+</section>
+
+
+<!-- CERTIFICATIONS -->
+
+<section id="certifications">
+<div class="container reveal">
+
+<div class="section-label">05 / Learning</div>
+
+<h2 class="section-title">Certifications & <span>Credentials</span></h2>
+
+<div class="cert-list">
+
+<div class="cert">
+Certified Cybersecurity Expert Professional (CCEP)
+</div>
+
+<div class="cert">
+Certified Network Security Practitioner (CNSP)
+</div>
+
+<div class="cert">
+Google Cybersecurity Professional Certificate
+</div>
+
+<div class="cert">
+Claude Certified Associate – Foundations (CCAO-F)
+</div>
+
+<div class="cert">
+Build with Gemini – Google Cloud
+</div>
+
+<div class="cert">
+TryHackMe Certificate
+</div>
+
+<div class="cert">
+Tata Cybersecurity Virtual Experience
+</div>
+
+<div class="cert">
+Infosys Cybersecurity Course
+</div>
+
+</div>
+</div>
+</section>
+
+
+<!-- PROJECTS -->
+
+<section id="projects">
+<div class="container reveal">
+
+<div class="section-label">06 / Practical Work</div>
+
+<h2 class="section-title">Projects & <span>Research</span></h2>
+
+<div class="project-grid">
+
+<div class="project">
+
+<h3>Bug Bounty Research</h3>
+
+<p>
+Practical security research focusing on access control,
+authentication, authorization, business logic,
+and API security vulnerabilities.
+</p>
+
+<a href="https://github.com/MhdAsfan"
+target="_blank" rel="noopener">
+Explore GitHub →
+</a>
+
+</div>
+
+<div class="project">
+
+<h3>Security Labs & CTF</h3>
+
+<p>
+Hands-on security practice through TryHackMe,
+PortSwigger Web Security Academy, and other
+controlled security environments.
+</p>
+
+<a href="https://tryhackme.com/"
+target="_blank" rel="noopener">
+Explore TryHackMe →
+</a>
+
+</div>
+
+<div class="project">
+
+<h3>Application Security Testing</h3>
+
+<p>
+Exploring application workflows, API requests,
+authentication mechanisms, access control,
+and common web application vulnerabilities.
+</p>
+
+<a href="https://portswigger.net/web-security"
+target="_blank" rel="noopener">
+Explore Web Security →
+</a>
+
+</div>
+
+<div class="project">
+
+<h3>Security Writeups & Knowledge Sharing</h3>
+
+<p>
+Sharing technical insights, security research,
+vulnerability analysis, and practical cybersecurity
+learning experiences.
+</p>
+
+<a href="https://medium.com/@MuhammedAsfan"
+target="_blank" rel="noopener">
+Read My Articles →
+</a>
+
+</div>
+
+</div>
+</div>
+</section>
+
+
+<!-- EDUCATION -->
+
+<section id="education">
+<div class="container reveal">
+
+<div class="section-label">07 / Academic Background</div>
+
+<h2 class="section-title">My <span>Education</span></h2>
+
+<div class="education-card">
+
+<h3>Bachelor of Science – Computer Science</h3>
+
+<p>University of Calicut | RSM SNDP College</p>
+
+<p>2021 – 2024 | CGPA: 6.25 / 10</p>
+
+</div>
+
+<div class="education-card">
+
+<h3>Higher Secondary – Computer Science</h3>
+
+<p>DHSE | 2021</p>
+
+<p>94.58%</p>
+
+</div>
+
+</div>
+</section>
+
+
+<!-- CONTACT -->
+
+<section id="contact">
+<div class="container reveal">
+
+<div class="contact-box">
+
+<div class="section-label">08 / Get In Touch</div>
+
+<h2>Let's Connect.</h2>
+
+<p>
+Interested in cybersecurity, application security,
+vulnerability research, or meaningful collaborations?
+Feel free to reach out.
+</p>
+
+<a href="mailto:muhammedasfan.p@gmail.com"
+class="btn btn-primary">
+Contact Me →
+</a>
+
+<div class="socials">
+
+<a href="https://www.linkedin.com/in/mhdasfan/"
+target="_blank" rel="noopener">LinkedIn</a>
+
+<a href="https://github.com/MhdAsfan"
+target="_blank" rel="noopener">GitHub</a>
+
+<a href="https://medium.com/@MuhammedAsfan"
+target="_blank" rel="noopener">Medium</a>
+
+<a href="https://mhdasfan.vercel.app/"
+target="_blank" rel="noopener">Portfolio</a>
+
+<a href="mailto:muhammedasfan.p@gmail.com">Email</a>
+
+</div>
+
+</div>
+</div>
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+<div class="container">
+
+<p>
+© <span id="year"></span> Muhammed Asfan.
+Built with curiosity and a security-first mindset.
+</p>
+
+</div>
+
+</footer>
+
+
+<button id="topBtn" onclick="scrollToTop()">↑</button>
+
+
+<script>
+
+// Typing animation
+
+const phrases = [
+    "Application Security",
+    "Web & API Penetration Testing",
+    "Vulnerability Research",
+    "Bug Bounty Hunting",
+    "VAPT"
+];
+
+let phraseIndex = 0;
+let charIndex = 0;
+let deleting = false;
+
+function typingEffect() {
+
+    const element = document.getElementById("typing");
+
+    const current = phrases[phraseIndex];
+
+    element.textContent = current.substring(0, charIndex);
+
+    if (!deleting && charIndex < current.length) {
+
+        charIndex++;
+
+        setTimeout(typingEffect, 75);
+
+    } else if (deleting && charIndex > 0) {
+
+        charIndex--;
+
+        setTimeout(typingEffect, 35);
+
+    } else {
+
+        deleting = !deleting;
+
+        if (!deleting) {
+            phraseIndex = (phraseIndex + 1) % phrases.length;
+        }
+
+        setTimeout(typingEffect, deleting ? 1300 : 300);
+
     }
-    loop();
+}
 
-    // Scroll to top button
-    const topBtn = document.getElementById("topBtn");
-    window.onscroll = () => {
-      topBtn.style.display = window.scrollY > 300 ? "block" : "none";
-    };
+typingEffect();
 
-    function scrollToTop() {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-  </script>
+
+// Scroll reveal
+
+const observer = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+            entry.target.classList.add("active");
+
+        }
+
+    });
+
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+});
+
+
+// Back to top
+
+const topBtn = document.getElementById("topBtn");
+
+window.addEventListener("scroll", () => {
+
+    topBtn.style.display =
+        window.scrollY > 400 ? "block" : "none";
+
+});
+
+function scrollToTop() {
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+// Dynamic year
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+</script>
+
 </body>
 </html>
