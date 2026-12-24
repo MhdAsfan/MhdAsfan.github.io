@@ -1,1284 +1,1676 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<meta name="description" content="Muhammed Asfan - Cybersecurity Researcher specializing in VAPT, Web Application Security, API Security and Vulnerability Research.">
-
-<meta name="keywords" content="Muhammed Asfan, Cybersecurity Researcher, VAPT, Penetration Testing, Application Security, Bug Bounty">
-
-<meta name="author" content="Muhammed Asfan">
-
-<title>Muhammed Asfan | Cybersecurity Researcher</title>
-
-<style>
-
-:root {
-    --bg: #080b0a;
-    --surface: #101512;
-    --card: #121a15;
-    --border: #202b23;
-    --accent: #7cff9b;
-    --accent-dark: #39c76a;
-    --text: #e9f0eb;
-    --muted: #8c9990;
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    scroll-behavior: smooth;
-}
-
-body {
-    font-family: Inter, "Segoe UI", sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.7;
-}
-
-a {
-    color: inherit;
-    text-decoration: none;
-}
-
-.container {
-    width: 90%;
-    max-width: 1100px;
-    margin: auto;
-}
-
-/* NAVIGATION */
-
-nav {
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    background: rgba(8,11,10,.92);
-    backdrop-filter: blur(15px);
-    border-bottom: 1px solid var(--border);
-}
-
-.nav-content {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 18px 0;
-}
-
-.logo {
-    font-size: 21px;
-    font-weight: 800;
-    color: var(--accent);
-}
-
-.logo span {
-    color: white;
-}
-
-.nav-links {
-    display: flex;
-    gap: 28px;
-    list-style: none;
-}
-
-.nav-links a {
-    color: var(--muted);
-    font-size: 14px;
-    transition: .3s;
-}
-
-.nav-links a:hover {
-    color: var(--accent);
-}
-
-/* HERO */
-
-.hero {
-    min-height: 620px;
-    display: flex;
-    align-items: center;
-    padding: 90px 0;
-    background:
-    radial-gradient(circle at 80% 40%, rgba(57,199,106,.10), transparent 35%);
-}
-
-.status {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    border: 1px solid var(--border);
-    padding: 7px 14px;
-    border-radius: 30px;
-    color: var(--accent);
-    font-size: 13px;
-    margin-bottom: 25px;
-}
-
-.status-dot {
-    width: 8px;
-    height: 8px;
-    background: var(--accent);
-    border-radius: 50%;
-    box-shadow: 0 0 10px var(--accent);
-}
-
-.hero h1 {
-    font-size: clamp(40px, 7vw, 75px);
-    line-height: 1.12;
-    letter-spacing: -3px;
-    margin-bottom: 15px;
-}
-
-.hero h1 span {
-    color: var(--accent);
-}
-
-.hero h2 {
-    font-size: 22px;
-    font-weight: 400;
-    color: var(--muted);
-    margin-bottom: 20px;
-}
-
-.typing {
-    color: var(--accent);
-}
-
-.hero p {
-    max-width: 680px;
-    color: var(--muted);
-    font-size: 16px;
-    margin-bottom: 30px;
-}
-
-.buttons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 14px;
-}
-
-.btn {
-    padding: 12px 23px;
-    border-radius: 7px;
-    font-weight: 600;
-    font-size: 14px;
-    transition: .3s;
-}
-
-.btn-primary {
-    background: var(--accent);
-    color: #08100a;
-}
-
-.btn-primary:hover {
-    background: white;
-    transform: translateY(-3px);
-}
-
-.btn-outline {
-    border: 1px solid var(--border);
-    color: var(--text);
-}
-
-.btn-outline:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-}
-
-/* GENERAL SECTIONS */
-
-section {
-    padding: 85px 0;
-    border-top: 1px solid rgba(255,255,255,.04);
-}
-
-.section-label {
-    color: var(--accent);
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    margin-bottom: 10px;
-}
-
-.section-title {
-    font-size: 34px;
-    margin-bottom: 35px;
-    letter-spacing: -1px;
-}
-
-.section-title span {
-    color: var(--accent);
-}
-
-/* ABOUT */
-
-.about-grid {
-    display: grid;
-    grid-template-columns: 1.4fr 1fr;
-    gap: 35px;
-}
-
-.about-text {
-    color: var(--muted);
-    font-size: 15px;
-}
-
-.about-text p {
-    margin-bottom: 17px;
-}
-
-.info-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 25px;
-}
-
-.info-card div {
-    margin-bottom: 17px;
-}
-
-.info-card div:last-child {
-    margin-bottom: 0;
-}
-
-.info-card small {
-    display: block;
-    color: var(--muted);
-    font-size: 12px;
-}
-
-.info-card strong {
-    font-size: 14px;
-}
-
-/* SKILLS */
-
-.skills-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-}
-
-.skill-card {
-    padding: 25px;
-    border: 1px solid var(--border);
-    background: var(--card);
-    border-radius: 12px;
-    transition: .3s;
-}
-
-.skill-card:hover {
-    transform: translateY(-5px);
-    border-color: var(--accent);
-}
-
-.skill-card h3 {
-    color: var(--accent);
-    font-size: 17px;
-    margin-bottom: 15px;
-}
-
-.tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-
-.tags span {
-    background: #1a251e;
-    color: #b6c5ba;
-    border: 1px solid #27362b;
-    padding: 5px 10px;
-    border-radius: 5px;
-    font-size: 12px;
-}
-
-/* EXPERIENCE */
-
-.timeline {
-    border-left: 1px solid var(--border);
-    padding-left: 30px;
-}
-
-.timeline-item {
-    position: relative;
-    margin-bottom: 35px;
-    background: var(--card);
-    border: 1px solid var(--border);
-    padding: 24px;
-    border-radius: 10px;
-}
-
-.timeline-item::before {
-    content: "";
-    position: absolute;
-    left: -37px;
-    top: 27px;
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    background: var(--accent);
-}
-
-.timeline-item h3 {
-    font-size: 19px;
-    margin-bottom: 5px;
-}
-
-.timeline-item .company {
-    color: var(--accent);
-    font-size: 14px;
-    margin-bottom: 12px;
-}
-
-.timeline-item p {
-    color: var(--muted);
-    font-size: 14px;
-}
-
-/* ACHIEVEMENTS */
-
-.achievement-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-}
-
-.achievement {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 25px;
-    transition: .3s;
-}
-
-.achievement:hover {
-    border-color: var(--accent);
-    transform: translateY(-4px);
-}
-
-.achievement h3 {
-    color: var(--accent);
-    margin-bottom: 10px;
-    font-size: 18px;
-}
-
-.achievement p {
-    color: var(--muted);
-    font-size: 14px;
-}
-
-/* CERTIFICATIONS */
-
-.cert-list {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 13px;
-}
-
-.cert {
-    background: var(--card);
-    border: 1px solid var(--border);
-    padding: 17px;
-    border-radius: 8px;
-    font-size: 14px;
-}
-
-.cert::before {
-    content: "✓";
-    color: var(--accent);
-    font-weight: bold;
-    margin-right: 10px;
-}
-
-/* PROJECTS */
-
-.project-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
-}
-
-.project {
-    padding: 25px;
-    border-radius: 12px;
-    background: var(--card);
-    border: 1px solid var(--border);
-    transition: .3s;
-}
-
-.project:hover {
-    border-color: var(--accent);
-    transform: translateY(-4px);
-}
-
-.project h3 {
-    color: var(--accent);
-    margin-bottom: 12px;
-}
-
-.project p {
-    color: var(--muted);
-    font-size: 14px;
-    margin-bottom: 15px;
-}
-
-.project a {
-    font-size: 13px;
-    color: var(--accent);
-}
-
-/* EDUCATION */
-
-.education-card {
-    background: var(--card);
-    padding: 25px;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    margin-bottom: 15px;
-}
-
-.education-card h3 {
-    font-size: 18px;
-}
-
-.education-card p {
-    color: var(--muted);
-    font-size: 14px;
-}
-
-/* CONTACT */
-
-.contact-box {
-    text-align: center;
-    background: linear-gradient(135deg,#14231a,#101512);
-    border: 1px solid var(--border);
-    border-radius: 15px;
-    padding: 55px 20px;
-}
-
-.contact-box h2 {
-    font-size: 32px;
-    margin-bottom: 15px;
-}
-
-.contact-box p {
-    color: var(--muted);
-    margin-bottom: 25px;
-}
-
-.socials {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 25px;
-    margin-top: 30px;
-}
-
-.socials a {
-    color: var(--muted);
-    font-size: 14px;
-    transition: .3s;
-}
-
-.socials a:hover {
-    color: var(--accent);
-}
-
-/* FOOTER */
-
-footer {
-    padding: 25px 0;
-    text-align: center;
-    color: var(--muted);
-    font-size: 13px;
-}
-
-/* SCROLL BUTTON */
-
-#topBtn {
-    position: fixed;
-    bottom: 25px;
-    right: 25px;
-    display: none;
-    background: var(--accent);
-    color: #080b0a;
-    border: none;
-    border-radius: 50%;
-    width: 45px;
-    height: 45px;
-    font-size: 20px;
-    cursor: pointer;
-}
-
-/* ANIMATION */
-
-.reveal {
-    opacity: 0;
-    transform: translateY(25px);
-    transition: .7s ease;
-}
-
-.reveal.active {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-/* MOBILE */
-
-@media(max-width:768px) {
-
-    .nav-links {
-        gap: 12px;
-    }
-
-    .nav-links a {
-        font-size: 11px;
-    }
-
-    .about-grid,
-    .skills-grid,
-    .achievement-grid,
-    .project-grid,
-    .cert-list {
-        grid-template-columns: 1fr;
-    }
-
-    .hero h1 {
-        letter-spacing: -2px;
-    }
-
-    .section-title {
-        font-size: 28px;
-    }
-
-    section {
-        padding: 60px 0;
-    }
-}
-
-@media(max-width:450px) {
-
-    .nav-content {
-        flex-direction: column;
-        gap: 12px;
-    }
-
-    .nav-links {
-        gap: 15px;
-    }
-
-    .nav-links a {
-        font-size: 10px;
-    }
-
-    .hero {
-        min-height: 550px;
-    }
-
-}
-
-</style>
-</head>
-
-<body>
-
-<!-- NAVIGATION -->
-
-<nav>
-<div class="container nav-content">
-
-<a href="#" class="logo">AS<span>FAN.</span></a>
-
-<ul class="nav-links">
-<li><a href="#about">About</a></li>
-<li><a href="#skills">Skills</a></li>
-<li><a href="#experience">Experience</a></li>
-<li><a href="#achievements">Achievements</a></li>
-<li><a href="#contact">Contact</a></li>
-</ul>
-
-</div>
-</nav>
-
-
-<!-- HERO -->
-
-<header class="hero">
-<div class="container">
-
-<div class="status">
-<span class="status-dot"></span>
-Cybersecurity Researcher
-</div>
-
-<h1>Muhammed<br><span>Asfan.</span></h1>
-
-<h2>
-Cybersecurity Researcher |
-<span class="typing" id="typing"></span>
-</h2>
-
-<p>
-I explore the security of web applications and APIs,
-identify vulnerabilities, and investigate real-world
-security weaknesses. My interests lie in application
-security, penetration testing, access control, and
-vulnerability research.
-</p>
-
-<div class="buttons">
-
-<a href="#about" class="btn btn-primary">
-Explore My Work →
-</a>
-
-<a href="mailto:muhammedasfan.p@gmail.com"
-class="btn btn-outline">
-Get In Touch
-</a>
-
-<a href="https://mhdasfan.vercel.app/"
-class="btn btn-outline">
-Portfolio
-</a>
-
-</div>
-
-</div>
-</header>
-
-
-<!-- ABOUT -->
-
-<section id="about">
-<div class="container reveal">
-
-<div class="section-label">01 / Introduction</div>
-
-<h2 class="section-title">About <span>Me</span></h2>
-
-<div class="about-grid">
-
-<div class="about-text">
-
-<p>
-I'm Muhammed Asfan, a Computer Science graduate and
-Cybersecurity Researcher interested in identifying
-and understanding security vulnerabilities in modern
-web applications and APIs.
-</p>
-
-<p>
-My primary focus is application security, web and API
-penetration testing, vulnerability research, and
-access control testing. I enjoy investigating how
-authentication, authorization, sessions, and business
-logic can fail in real-world applications.
-</p>
-
-<p>
-I continuously improve my practical skills through
-authorized security research, bug bounty programs,
-CTF environments, and hands-on security labs.
-</p>
-
-<p>
-My approach is simple: understand the application,
-identify the trust boundaries, validate security
-assumptions, and demonstrate impact with clear evidence.
-</p>
-
-</div>
-
-<div class="info-card">
-
-<div>
-<small>Name</small>
-<strong>Muhammed Asfan P</strong>
-</div>
-
-<div>
-<small>Education</small>
-<strong>BSc Computer Science</strong>
-</div>
-
-<div>
-<small>Specialization</small>
-<strong>Application Security & VAPT</strong>
-</div>
-
-<div>
-<small>Location</small>
-<strong>India</strong>
-</div>
-
-<div>
-<small>Interests</small>
-<strong>Web Security, API Security, Vulnerability Research</strong>
-</div>
-
-<div>
-<small>Email</small>
-<strong>muhammedasfan.p@gmail.com</strong>
-</div>
-
-</div>
-
-</div>
-</div>
-</section>
-
-
-<!-- SKILLS -->
-
-<section id="skills">
-<div class="container reveal">
-
-<div class="section-label">02 / Expertise</div>
-
-<h2 class="section-title">Technical <span>Skills</span></h2>
-
-<div class="skills-grid">
-
-<div class="skill-card">
-<h3>Application Security</h3>
-<div class="tags">
-<span>Web Pentesting</span>
-<span>API Security</span>
-<span>VAPT</span>
-<span>OWASP Top 10</span>
-<span>Burp Suite</span>
-<span>HTTP Analysis</span>
-<span>Vulnerability Assessment</span>
-</div>
-</div>
-
-<div class="skill-card">
-<h3>Security Research</h3>
-<div class="tags">
-<span>IDOR / BOLA</span>
-<span>Broken Access Control</span>
-<span>Authentication</span>
-<span>Authorization</span>
-<span>Privilege Escalation</span>
-<span>Business Logic</span>
-<span>Session Management</span>
-<span>SQL Injection</span>
-<span>XSS</span>
-</div>
-</div>
-
-<div class="skill-card">
-<h3>Security Tools</h3>
-<div class="tags">
-<span>Burp Suite</span>
-<span>Nmap</span>
-<span>Subfinder</span>
-<span>FFUF</span>
-<span>OWASP ZAP</span>
-<span>Browser DevTools</span>
-<span>Linux</span>
-</div>
-</div>
-
-<div class="skill-card">
-<h3>Programming</h3>
-<div class="tags">
-<span>Python</span>
-<span>JavaScript</span>
-<span>Java</span>
-<span>HTML</span>
-<span>CSS</span>
-<span>SQL</span>
-<span>Express.js</span>
-</div>
-</div>
-
-<div class="skill-card">
-<h3>Testing & Development</h3>
-<div class="tags">
-<span>Selenium</span>
-<span>JMeter</span>
-<span>REST APIs</span>
-<span>React</span>
-<span>PostgreSQL</span>
-<span>Git</span>
-<span>Docker</span>
-</div>
-</div>
-
-<div class="skill-card">
-<h3>Research Platforms</h3>
-<div class="tags">
-<span>HackerOne</span>
-<span>TryHackMe</span>
-<span>PortSwigger Academy</span>
-<span>Hack The Box</span>
-<span>PicoCTF</span>
-</div>
-</div>
-
-</div>
-</div>
-</section>
-
-
-<!-- EXPERIENCE -->
-
-<section id="experience">
-<div class="container reveal">
-
-<div class="section-label">03 / Career</div>
-
-<h2 class="section-title">Experience & <span>Research</span></h2>
-
-<div class="timeline">
-
-<div class="timeline-item">
-
-<h3>Independent Security Researcher</h3>
-
-<div class="company">
-Bug Bounty & Vulnerability Research | 2024 – Present
-</div>
-
-<p>
-Conduct authorized security research on web applications
-and APIs. Investigate authentication and authorization
-weaknesses, IDOR/BOLA, broken access control, privilege
-escalation, session management, and business logic
-vulnerabilities.
-
-Document findings with reproducible proof of concepts,
-technical evidence, and security impact.
-</p>
-
-</div>
-
-<div class="timeline-item">
-
-<h3>Associate</h3>
-
-<div class="company">
-Tata Consultancy Services | March 2026 – November 2026
-</div>
-
-<p>
-Worked through application development and testing
-training involving Java, Python, Selenium, JMeter,
-React, Express.js, PostgreSQL, Git, and Docker.
-
-Developed practical exposure to application testing,
-REST API workflows, HTTP request/response analysis,
-and authentication and authorization concepts.
-</p>
-
-</div>
-
-<div class="timeline-item">
-
-<h3>Python Django Trainee</h3>
-
-<div class="company">
-Bluegen | December 2023
-</div>
-
-<p>
-Gained practical exposure to Python, Django,
-PostgreSQL, and backend application development.
-</p>
-
-</div>
-
-</div>
-</div>
-</section>
-
-
-<!-- ACHIEVEMENTS -->
-
-<section id="achievements">
-<div class="container reveal">
-
-<div class="section-label">04 / Recognition</div>
-
-<h2 class="section-title">Achievements & <span>Recognition</span></h2>
-
-<div class="achievement-grid">
-
-<div class="achievement">
-
-<h3>NASA Hall of Fame</h3>
-
-<p>
-Recognized for responsible security disclosure
-and security research contributions.
-</p>
-
-</div>
-
-<div class="achievement">
-
-<h3>AWS Recognition</h3>
-
-<p>
-Security research recognition and Hall of Fame
-acknowledgment.
-</p>
-
-</div>
-
-<div class="achievement">
-
-<h3>CVE-2026-27946</h3>
-
-<p>
-Published vulnerability identifier associated
-with security research.
-</p>
-
-</div>
-
-</div>
-</div>
-</section>
-
-
-<!-- CERTIFICATIONS -->
-
-<section id="certifications">
-<div class="container reveal">
-
-<div class="section-label">05 / Learning</div>
-
-<h2 class="section-title">Certifications & <span>Credentials</span></h2>
-
-<div class="cert-list">
-
-<div class="cert">
-Certified Cybersecurity Expert Professional (CCEP)
-</div>
-
-<div class="cert">
-Certified Network Security Practitioner (CNSP)
-</div>
-
-<div class="cert">
-Google Cybersecurity Professional Certificate
-</div>
-
-<div class="cert">
-Claude Certified Associate – Foundations (CCAO-F)
-</div>
-
-<div class="cert">
-Build with Gemini – Google Cloud
-</div>
-
-<div class="cert">
-TryHackMe Certificate
-</div>
-
-<div class="cert">
-Tata Cybersecurity Virtual Experience
-</div>
-
-<div class="cert">
-Infosys Cybersecurity Course
-</div>
-
-</div>
-</div>
-</section>
-
-
-<!-- PROJECTS -->
-
-<section id="projects">
-<div class="container reveal">
-
-<div class="section-label">06 / Practical Work</div>
-
-<h2 class="section-title">Projects & <span>Research</span></h2>
-
-<div class="project-grid">
-
-<div class="project">
-
-<h3>Bug Bounty Research</h3>
-
-<p>
-Practical security research focusing on access control,
-authentication, authorization, business logic,
-and API security vulnerabilities.
-</p>
-
-<a href="https://github.com/MhdAsfan"
-target="_blank" rel="noopener">
-Explore GitHub →
-</a>
-
-</div>
-
-<div class="project">
-
-<h3>Security Labs & CTF</h3>
-
-<p>
-Hands-on security practice through TryHackMe,
-PortSwigger Web Security Academy, and other
-controlled security environments.
-</p>
-
-<a href="https://tryhackme.com/"
-target="_blank" rel="noopener">
-Explore TryHackMe →
-</a>
-
-</div>
-
-<div class="project">
-
-<h3>Application Security Testing</h3>
-
-<p>
-Exploring application workflows, API requests,
-authentication mechanisms, access control,
-and common web application vulnerabilities.
-</p>
-
-<a href="https://portswigger.net/web-security"
-target="_blank" rel="noopener">
-Explore Web Security →
-</a>
-
-</div>
-
-<div class="project">
-
-<h3>Security Writeups & Knowledge Sharing</h3>
-
-<p>
-Sharing technical insights, security research,
-vulnerability analysis, and practical cybersecurity
-learning experiences.
-</p>
-
-<a href="https://medium.com/@MuhammedAsfan"
-target="_blank" rel="noopener">
-Read My Articles →
-</a>
-
-</div>
-
-</div>
-</div>
-</section>
-
-
-<!-- EDUCATION -->
-
-<section id="education">
-<div class="container reveal">
-
-<div class="section-label">07 / Academic Background</div>
-
-<h2 class="section-title">My <span>Education</span></h2>
-
-<div class="education-card">
-
-<h3>Bachelor of Science – Computer Science</h3>
-
-<p>University of Calicut | RSM SNDP College</p>
-
-<p>2021 – 2024 | CGPA: 6.25 / 10</p>
-
-</div>
-
-<div class="education-card">
-
-<h3>Higher Secondary – Computer Science</h3>
-
-<p>DHSE | 2021</p>
-
-<p>94.58%</p>
-
-</div>
-
-</div>
-</section>
-
-
-<!-- CONTACT -->
-
-<section id="contact">
-<div class="container reveal">
-
-<div class="contact-box">
-
-<div class="section-label">08 / Get In Touch</div>
-
-<h2>Let's Connect.</h2>
-
-<p>
-Interested in cybersecurity, application security,
-vulnerability research, or meaningful collaborations?
-Feel free to reach out.
-</p>
-
-<a href="mailto:muhammedasfan.p@gmail.com"
-class="btn btn-primary">
-Contact Me →
-</a>
-
-<div class="socials">
-
-<a href="https://www.linkedin.com/in/mhdasfan/"
-target="_blank" rel="noopener">LinkedIn</a>
-
-<a href="https://github.com/MhdAsfan"
-target="_blank" rel="noopener">GitHub</a>
-
-<a href="https://medium.com/@MuhammedAsfan"
-target="_blank" rel="noopener">Medium</a>
-
-<a href="https://mhdasfan.vercel.app/"
-target="_blank" rel="noopener">Portfolio</a>
-
-<a href="mailto:muhammedasfan.p@gmail.com">Email</a>
-
-</div>
-
-</div>
-</div>
-</section>
-
-
-<!-- FOOTER -->
-
-<footer>
-
-<div class="container">
-
-<p>
-© <span id="year"></span> Muhammed Asfan.
-Built with curiosity and a security-first mindset.
-</p>
-
-</div>
-
-</footer>
-
-
-<button id="topBtn" onclick="scrollToTop()">↑</button>
-
-
-<script>
-
-// Typing animation
-
-const phrases = [
-    "Application Security",
-    "Web & API Penetration Testing",
-    "Vulnerability Research",
-    "Bug Bounty Hunting",
-    "VAPT"
-];
-
-let phraseIndex = 0;
-let charIndex = 0;
-let deleting = false;
-
-function typingEffect() {
-
-    const element = document.getElementById("typing");
-
-    const current = phrases[phraseIndex];
-
-    element.textContent = current.substring(0, charIndex);
-
-    if (!deleting && charIndex < current.length) {
-
-        charIndex++;
-
-        setTimeout(typingEffect, 75);
-
-    } else if (deleting && charIndex > 0) {
-
-        charIndex--;
-
-        setTimeout(typingEffect, 35);
-
-    } else {
-
-        deleting = !deleting;
-
-        if (!deleting) {
-            phraseIndex = (phraseIndex + 1) % phrases.length;
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot; class=&quot;dark scroll-smooth&quot; data-accent=&quot;emerald&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot; /&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot; /&gt;
+  &lt;title&gt;Muhammed Asfan P | Cybersecurity Researcher — VAPT, AppSec &amp;amp; API Security&lt;/title&gt;
+  &lt;meta name=&quot;description&quot; content=&quot;Muhammed Asfan P is a Cybersecurity Researcher specializing in VAPT, Web &amp; REST API Security, Broken Access Control (IDOR/BOLA), and Business Logic Vulnerabilities. Finder of CVE-2026-27946 with NASA and AWS recognitions.&quot; /&gt;
+  &lt;meta name=&quot;keywords&quot; content=&quot;Muhammed Asfan, MhdAsfan, Cybersecurity Researcher, VAPT, Application Security, API Security, Penetration Tester, IDOR, BOLA, CVE-2026-27946, ZITADEL, NASA Hall of Fame, AWS Security, Bug Bounty, UAE Cybersecurity&quot; /&gt;
+  &lt;meta name=&quot;author&quot; content=&quot;Muhammed Asfan P&quot; /&gt;
+  &lt;meta name=&quot;robots&quot; content=&quot;index, follow, max-image-preview:large&quot; /&gt;
+  &lt;link rel=&quot;canonical&quot; href=&quot;https://mhdasfan.github.io/&quot; /&gt;
+  &lt;meta property=&quot;og:type&quot; content=&quot;website&quot; /&gt;
+  &lt;meta property=&quot;og:site_name&quot; content=&quot;Muhammed Asfan P — Cybersecurity Portfolio&quot; /&gt;
+  &lt;meta property=&quot;og:title&quot; content=&quot;Muhammed Asfan P | Cybersecurity Researcher — VAPT &amp;amp; API Security&quot; /&gt;
+  &lt;meta property=&quot;og:description&quot; content=&quot;Finder of CVE-2026-27946 (ZITADEL). Recognized by NASA &amp;amp; AWS. Web &amp;amp; API Security Research, VAPT, Case Studies, and Security Tooling.&quot; /&gt;
+  &lt;meta property=&quot;og:url&quot; content=&quot;https://mhdasfan.github.io/&quot; /&gt;
+  &lt;meta name=&quot;twitter:card&quot; content=&quot;summary_large_image&quot; /&gt;
+  &lt;meta name=&quot;twitter:title&quot; content=&quot;Muhammed Asfan P | Cybersecurity Researcher&quot; /&gt;
+  &lt;meta name=&quot;twitter:description&quot; content=&quot;VAPT, Application Security, Web &amp;amp; API Testing. Finder of CVE-2026-27946. NASA &amp;amp; AWS recognized.&quot; /&gt;
+  &lt;script type=&quot;application/ld+json&quot;&gt;
+  {
+    &quot;@context&quot;: &quot;https://schema.org&quot;,
+    &quot;@type&quot;: &quot;Person&quot;,
+    &quot;name&quot;: &quot;Muhammed Asfan P&quot;,
+    &quot;alternateName&quot;: [&quot;MhdAsfan&quot;, &quot;Muhammed Asfan&quot;],
+    &quot;url&quot;: &quot;https://mhdasfan.github.io/&quot;,
+    &quot;jobTitle&quot;: &quot;Cybersecurity Researcher — VAPT &amp; Application Security&quot;,
+    &quot;description&quot;: &quot;Cybersecurity researcher and Computer Science graduate specializing in Web &amp; API Penetration Testing, Broken Access Control (IDOR/BOLA), Business Logic flaws, and AI-assisted security research. Credited finder of CVE-2026-27946.&quot;,
+    &quot;knowsAbout&quot;: [
+      &quot;Vulnerability Assessment and Penetration Testing (VAPT)&quot;,
+      &quot;Web Application Security&quot;,
+      &quot;REST API Security Testing&quot;,
+      &quot;Broken Access Control (IDOR / BOLA)&quot;,
+      &quot;Business Logic Vulnerabilities&quot;,
+      &quot;Identity and Access Management (IAM)&quot;,
+      &quot;AI Security&quot;
+    ],
+    &quot;sameAs&quot;: [
+      &quot;https://github.com/MhdAsfan&quot;,
+      &quot;https://linkedin.com/in/mhdasfan&quot;,
+      &quot;https://medium.com/@MuhammedAsfan&quot;,
+      &quot;https://mhdasfan.vercel.app/&quot;
+    ]
+  }
+  &lt;/script&gt;
+  &lt;script src=&quot;https://cdn.tailwindcss.com/3.4.17&quot;&gt;&lt;/script&gt;
+  &lt;script src=&quot;https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js&quot;&gt;&lt;/script&gt;
+  &lt;script&gt;
+    tailwind.config = {
+      darkMode: &#39;class&#39;,
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: [&#39;Inter&#39;, &#39;ui-sans-serif&#39;, &#39;system-ui&#39;, &#39;-apple-system&#39;, &#39;BlinkMacSystemFont&#39;, &#39;Segoe UI&#39;, &#39;Roboto&#39;, &#39;sans-serif&#39;],
+            mono: [&#39;JetBrains Mono&#39;, &#39;ui-monospace&#39;, &#39;SFMono-Regular&#39;, &#39;Menlo&#39;, &#39;Monaco&#39;, &#39;Consolas&#39;, &#39;monospace&#39;]
+          },
+          colors: {
+            obsidian: {
+              950: &#39;#060911&#39;,
+              900: &#39;#0B1120&#39;,
+              800: &#39;#11192C&#39;,
+              700: &#39;#1B2741&#39;
+            }
+          }
         }
-
-        setTimeout(typingEffect, deleting ? 1300 : 300);
-
+      }
+    };
+  &lt;/script&gt;
+  &lt;style&gt;
+    :root {
+      color-scheme: dark;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --accent-rgb: 16, 185, 129;
     }
-}
+    html[data-accent=&quot;cyan&quot;] {
+      --accent: #0ea5e9;
+      --accent-hover: #0284c7;
+      --accent-rgb: 14, 165, 233;
+    }
+    html[data-accent=&quot;violet&quot;] {
+      --accent: #8b5cf6;
+      --accent-hover: #7c3aed;
+      --accent-rgb: 139, 92, 246;
+    }
+    html[data-accent=&quot;amber&quot;] {
+      --accent: #f59e0b;
+      --accent-hover: #d97706;
+      --accent-rgb: 245, 158, 11;
+    }
+    html:not(.dark) {
+      color-scheme: light;
+    }
+    .accent-text { color: var(--accent); }
+    .accent-bg { background-color: var(--accent); }
+    .accent-bg:hover { background-color: var(--accent-hover); }
+    .accent-soft {
+      background-color: rgba(var(--accent-rgb), 0.12);
+      border-color: rgba(var(--accent-rgb), 0.35);
+      color: var(--accent);
+    }
+    .accent-border-hover:hover {
+      border-color: rgba(var(--accent-rgb), 0.55);
+    }
+    #scrollProgress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), #38bdf8);
+      z-index: 60;
+      transition: width 80ms linear;
+    }
+    .grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(var(--accent-rgb), 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(var(--accent-rgb), 0.05) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+    html:not(.dark) .grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+    }
+    .nav-link.active {
+      color: var(--accent);
+    }
+    .glass-card {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .card-lift {
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease, box-shadow 220ms ease;
+    }
+    .card-lift:hover {
+      transform: translateY(-3px);
+    }
+    .reveal-el {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 550ms cubic-bezier(0.22, 1, 0.36, 1), transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-el.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-el {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+    .typing-caret::after {
+      content: &#39;|&#39;;
+      margin-left: 2px;
+      animation: blink 1s step-end infinite;
+    }
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+    @media print {
+      header, #scrollProgress, #backToTop, #paletteWrap, #terminal, #contact, footer, .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body class=&quot;font-sans antialiased bg-slate-50 text-slate-900 dark:bg-obsidian-950 dark:text-slate-100 transition-colors duration-200&quot;&gt;
 
-typingEffect();
+  &lt;!-- Scroll Progress Bar --&gt;
+  &lt;div id=&quot;scrollProgress&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
 
+  &lt;!-- Sticky Navigation --&gt;
+  &lt;header class=&quot;sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-obsidian-950/85 glass-card&quot;&gt;
+    &lt;div class=&quot;max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4&quot;&gt;
+      &lt;a href=&quot;#top&quot; class=&quot;flex items-center gap-2.5 group focus:outline-none&quot;&gt;
+        &lt;span class=&quot;w-9 h-9 rounded-lg border flex items-center justify-center font-mono font-bold text-sm accent-soft transition-colors&quot;&gt;
+          MA
+        &lt;/span&gt;
+        &lt;div class=&quot;leading-tight&quot;&gt;
+          &lt;div class=&quot;font-semibold text-sm tracking-tight text-slate-900 dark:text-white&quot;&gt;Muhammed Asfan P&lt;/div&gt;
+          &lt;div class=&quot;font-mono text-[11px] text-slate-500 dark:text-slate-400&quot;&gt;vapt · appsec · api&lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/a&gt;
 
-// Scroll reveal
+      <nav aria-label="Primary" class="hidden lg:flex items-center gap-5 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="#story" class="nav-link hover:text-slate-900 dark:hover:text-white transition-colors">Story</a>
+        <a href="#recognitions" class="nav-link hover:text-slate-900 dark:hover:text-white transition-colors">Recognitions</a>
+        <a href="#experience" class="nav-link hover:text-slate-900 dark:hover:text-white transition-colors">Experience</a>
+        <a href="#skills" class="nav-link hover:text-slate-900 dark:hover:text-white transition-colors">Skills</a>
+        <a href="#projects" class="nav-link hover:text-slate-900 dark:hover:text-white transition-colors">Case Studies</a>
+        <a href="#writing" class="nav-link hover:text-slate-900 dark:hover:text-white transition-colors">Writing</a>
+        <a href="#terminal" class="nav-link hover:text-slate-900 dark:hover:text-white transition-colors">Terminal</a>
+        <a href="#contact" class="nav-link hover:text-slate-900 dark:hover:text-white transition-colors">Contact</a>
+      </nav>
 
-const observer = new IntersectionObserver((entries) => {
+      <div class="flex items-center gap-2">
+        <!-- Accent Palette Switcher -->
+        <div id="paletteWrap" class="relative">
+          <button id="paletteToggle" type="button" aria-label="Change accent color" aria-expanded="false" class="p-2 rounded-lg border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-obsidian-800 transition-colors">
+            <i data-lucide="palette" class="w-4 h-4"></i>
+          </button>
+          <div id="paletteMenu" class="hidden absolute right-0 mt-2 p-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-obsidian-900 shadow-xl flex items-center gap-2 z-50">
+            <button type="button" data-accent-pick="emerald" title="Emerald Matrix" aria-label="Emerald theme" class="w-6 h-6 rounded-full bg-emerald-500 ring-2 ring-offset-2 ring-offset-white dark:ring-offset-obsidian-900 ring-transparent hover:scale-110 transition-transform"></button>
+            <button type="button" data-accent-pick="cyan" title="Ocean Cyan" aria-label="Cyan theme" class="w-6 h-6 rounded-full bg-sky-500 ring-2 ring-offset-2 ring-offset-white dark:ring-offset-obsidian-900 ring-transparent hover:scale-110 transition-transform"></button>
+            <button type="button" data-accent-pick="violet" title="Ultraviolet" aria-label="Violet theme" class="w-6 h-6 rounded-full bg-violet-500 ring-2 ring-offset-2 ring-offset-white dark:ring-offset-obsidian-900 ring-transparent hover:scale-110 transition-transform"></button>
+            <button type="button" data-accent-pick="amber" title="Amber Signal" aria-label="Amber theme" class="w-6 h-6 rounded-full bg-amber-500 ring-2 ring-offset-2 ring-offset-white dark:ring-offset-obsidian-900 ring-transparent hover:scale-110 transition-transform"></button>
+          </div>
+        </div>
 
-    entries.forEach(entry => {
+        <button id="themeToggle" type="button" aria-label="Toggle color theme" class="p-2 rounded-lg border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-obsidian-800 transition-colors">
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+        </button>
 
-        if (entry.isIntersecting) {
+        <button id="openResumeBtn" type="button" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold accent-bg text-white shadow-sm transition-colors">
+          <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+          Resume
+        </button>
 
-            entry.target.classList.add("active");
+        <button id="mobileMenuBtn" type="button" aria-label="Open navigation menu" aria-expanded="false" class="lg:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-obsidian-800">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
 
+    <!-- Mobile Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-obsidian-900 px-4 py-3 space-y-1">
+      <a href="#story" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-obsidian-800">My Story</a>
+      <a href="#recognitions" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-obsidian-800">Recognitions &amp; CVE</a>
+      <a href="#experience" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-obsidian-800">Experience</a>
+      <a href="#skills" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-obsidian-800">Skills</a>
+      <a href="#projects" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-obsidian-800">Mini Case Studies</a>
+      <a href="#writing" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-obsidian-800">Writing &amp; Certs</a>
+      <a href="#terminal" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-obsidian-800">Interactive Terminal</a>
+      <a href="#contact" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-obsidian-800">Contact</a>
+      <button id="mobileResumeBtn" type="button" class="w-full mt-2 inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-lg text-sm font-semibold accent-bg text-white">
+        <i data-lucide="file-text" class="w-4 h-4"></i>
+        View Resume Summary
+      </button>
+    </div>
+  &lt;/header&gt;
+
+  &lt;main id=&quot;top&quot;&gt;
+    &lt;!-- Hero Section with Subtle Animated Network Canvas --&gt;
+    &lt;section class=&quot;relative overflow-hidden grid-bg border-b border-slate-200/80 dark:border-slate-800/80&quot;&gt;
+      &lt;canvas id=&quot;netCanvas&quot; aria-hidden=&quot;true&quot; class=&quot;pointer-events-none absolute inset-0 w-full h-full opacity-50 dark:opacity-60&quot;&gt;&lt;/canvas&gt;
+
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+        <div class="grid lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1.5 rounded-full border accent-soft text-xs font-medium">
+              <span class="w-2 h-2 rounded-full accent-bg animate-pulse"></span>
+              <span>Available Immediately · Open to UAE (Dubai / Abu Dhabi) &amp; India</span>
+            </div>
+
+            <div class="space-y-3">
+              <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 dark:text-white leading-[1.08]">
+                Muhammed Asfan P
+              </h1>
+              <p class="font-mono text-sm sm:text-base accent-text font-medium min-h-[1.5rem]">
+                <span id="typingRole" class="typing-caret">Cybersecurity Researcher · VAPT &amp; API Security</span>
+              </p>
+            </div>
+
+            <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+              Computer Science graduate and security researcher focused on <strong class="text-slate-900 dark:text-white font-semibold">Web &amp; REST API testing</strong>, <strong class="text-slate-900 dark:text-white font-semibold">Broken Access Control (IDOR/BOLA)</strong>, <strong class="text-slate-900 dark:text-white font-semibold">Business Logic flaws</strong>, and <strong class="text-slate-900 dark:text-white font-semibold">AI-assisted security workflows</strong>. Officially credited for <span class="font-mono accent-text font-semibold">CVE-2026-27946</span> with recognitions from NASA and AWS.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a href="#recognitions" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold accent-bg text-white shadow-sm transition-colors">
+                <i data-lucide="shield-check" class="w-4 h-4"></i>
+                Explore Security Research
+              </a>
+              <a href="#terminal" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold border border-slate-300 dark:border-slate-700 bg-white/90 dark:bg-obsidian-900/90 text-slate-800 dark:text-slate-100 accent-border-hover transition-colors">
+                <i data-lucide="terminal" class="w-4 h-4"></i>
+                Launch Shell
+              </a>
+              <button id="copyEmailHeroBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-obsidian-800 transition-colors">
+                <i data-lucide="copy" class="w-4 h-4"></i>
+                Copy Email
+              </button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-4 pt-2 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+              <a href="https://github.com/MhdAsfan" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-slate-900 dark:hover:text-white transition-colors">
+                <i data-lucide="github" class="w-4 h-4"></i> github.com/MhdAsfan
+              </a>
+              <a href="https://linkedin.com/in/mhdasfan" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-slate-900 dark:hover:text-white transition-colors">
+                <i data-lucide="linkedin" class="w-4 h-4"></i> linkedin.com/in/mhdasfan
+              </a>
+              <a href="https://medium.com/@MuhammedAsfan" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-slate-900 dark:hover:text-white transition-colors">
+                <i data-lucide="book-open" class="w-4 h-4"></i> Medium Blog
+              </a>
+            </div>
+          </div>
+
+          <!-- Terminal Profile Card -->
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-obsidian-900/95 glass-card shadow-xl shadow-slate-900/5 dark:shadow-black/40 overflow-hidden">
+              <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-obsidian-800/80">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400/90"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400/90"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/90"></span>
+                </div>
+                <span class="font-mono text-[11px] text-slate-500 dark:text-slate-400">asfan@research:~/profile.json</span>
+              </div>
+              <div class="p-5 font-mono text-xs sm:text-[13px] leading-relaxed space-y-3">
+                <div class="text-slate-500 dark:text-slate-400">$ whoami --summary</div>
+                <div class="grid grid-cols-2 gap-3 pt-1">
+                  <div class="p-3 rounded-xl bg-slate-50 dark:bg-obsidian-950/80 border border-slate-200/80 dark:border-slate-800">
+                    <div class="text-[11px] text-slate-500 dark:text-slate-400">CVE Credited</div>
+                    <div class="text-sm font-bold accent-text mt-0.5">CVE-2026-27946</div>
+                    <div class="text-[11px] text-slate-500 mt-0.5">ZITADEL · High</div>
+                  </div>
+                  <div class="p-3 rounded-xl bg-slate-50 dark:bg-obsidian-950/80 border border-slate-200/80 dark:border-slate-800">
+                    <div class="text-[11px] text-slate-500 dark:text-slate-400">Hall of Fame</div>
+                    <div class="text-sm font-bold text-sky-600 dark:text-sky-400 mt-0.5">NASA &amp; AWS</div>
+                    <div class="text-[11px] text-slate-500 mt-0.5">Responsible Disclosure</div>
+                  </div>
+                  <div class="p-3 rounded-xl bg-slate-50 dark:bg-obsidian-950/80 border border-slate-200/80 dark:border-slate-800">
+                    <div class="text-[11px] text-slate-500 dark:text-slate-400">Experience</div>
+                    <div class="text-sm font-bold text-slate-900 dark:text-white mt-0.5">TCS + Research</div>
+                    <div class="text-[11px] text-slate-500 mt-0.5">2+ yrs combined</div>
+                  </div>
+                  <div class="p-3 rounded-xl bg-slate-50 dark:bg-obsidian-950/80 border border-slate-200/80 dark:border-slate-800">
+                    <div class="text-[11px] text-slate-500 dark:text-slate-400">Base / Relocation</div>
+                    <div class="text-sm font-bold text-slate-900 dark:text-white mt-0.5">Kerala → UAE</div>
+                    <div class="text-[11px] text-slate-500 mt-0.5">Immediate Joiner</div>
+                  </div>
+                </div>
+                <div class="pt-2 border-t border-slate-200/70 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400 flex items-center justify-between">
+                  <span>Focus: VAPT · AppSec · IAM · AI</span>
+                  <span class="accent-text">● Continuous Learner</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Learning Story & Role Alignment -->
+    <section id="story" class="py-14 sm:py-16 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/60 dark:bg-obsidian-900/30">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-7 space-y-4">
+          <span class="font-mono text-xs uppercase tracking-wider accent-text font-semibold">00 / Learning Story</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Why I Do Security Research</h2>
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+            I started in Computer Science curious about how web applications actually break under real-world inputs—not just how they look when everything works. Through hands-on labs on TryHackMe, structured VAPT training at Bsoft, and independent bug bounty research since 2024, I shifted from reading theory to intercepting live HTTP traffic, mapping permissions, and writing reproducible reports.
+          </p>
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+            Along the way, I investigated an IAM permission flaw in ZITADEL's <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-obsidian-800 accent-text">UpdateHumanUser</code> API (<span class="font-mono font-semibold text-slate-900 dark:text-white">CVE-2026-27946</span>), earned recognitions from NASA and AWS, built Python security utilities, and worked on application testing and REST APIs at TCS. I'm continuously learning—especially around broken access control, business logic flaws, and AI security—and targeting VAPT, AppSec, and Junior Red/Purple Team roles in the UAE and India.
+          </p>
+        </div>
+
+        <div class="lg:col-span-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-obsidian-900 p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white">Role-to-Proof Mapping</h3>
+            <span class="font-mono text-[11px] accent-text">Recruiter Quick-View</span>
+          </div>
+          <div class="space-y-3 text-xs">
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-obsidian-950 border border-slate-200/80 dark:border-slate-800">
+              <div class="font-semibold text-slate-900 dark:text-white flex items-center justify-between">
+                <span>Penetration Tester / VAPT</span>
+                <span class="font-mono text-[10px] px-2 py-0.5 rounded border accent-soft">Offensive</span>
+              </div>
+              <p class="text-slate-600 dark:text-slate-400 mt-1">Burp Suite, Nmap, Nuclei, FFUF, OWASP Top 10, PoC reporting, <code class="font-mono">network-scanner</code>, Juice Shop/DVWA labs.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-obsidian-950 border border-slate-200/80 dark:border-slate-800">
+              <div class="font-semibold text-slate-900 dark:text-white flex items-center justify-between">
+                <span>Application &amp; API Security</span>
+                <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-sky-500/15 text-sky-600 dark:text-sky-400">AppSec</span>
+              </div>
+              <p class="text-slate-600 dark:text-slate-400 mt-1">IDOR/BOLA, IAM &amp; authz testing (<span class="font-mono">CVE-2026-27946</span>), business logic flaws, Express.js/Django/PostgreSQL API testing.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-obsidian-950 border border-slate-200/80 dark:border-slate-800">
+              <div class="font-semibold text-slate-900 dark:text-white flex items-center justify-between">
+                <span>Junior Red / Purple Team</span>
+                <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-amber-500/15 text-amber-600 dark:text-amber-400">Hybrid</span>
+              </div>
+              <p class="text-slate-600 dark:text-slate-400 mt-1">HTTP traffic anomaly analysis, WAF bypass research, <code class="font-mono">keylogger-scanner</code>, remediation guidance &amp; Medium writeups.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Security Capabilities Strip (Codespot / Persona Editorial Style) -->
+    <section class="py-12 border-b border-slate-200/80 dark:border-slate-800/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="grid md:grid-cols-3 gap-5">
+          <div class="reveal-el card-lift rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-obsidian-900 p-6 accent-border-hover">
+            <div class="flex items-center justify-between mb-4">
+              <span class="w-10 h-10 rounded-xl border accent-soft flex items-center justify-center">
+                <i data-lucide="crosshair" class="w-5 h-5"></i>
+              </span>
+              <span class="font-mono text-xs text-slate-400">01</span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Web &amp; REST API VAPT</h3>
+            <p class="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Manual HTTP/HTTPS request manipulation, endpoint enumeration, and OWASP Top 10 / API Top 10 validation using Burp Suite, Nuclei, and FFUF.
+            </p>
+          </div>
+
+          <div class="reveal-el card-lift rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-obsidian-900 p-6 accent-border-hover">
+            <div class="flex items-center justify-between mb-4">
+              <span class="w-10 h-10 rounded-xl border accent-soft flex items-center justify-center">
+                <i data-lucide="key-round" class="w-5 h-5"></i>
+              </span>
+              <span class="font-mono text-xs text-slate-400">02</span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Access Control &amp; Business Logic</h3>
+            <p class="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Deep IAM permission mapping, IDOR/BOLA discovery, authentication bypass testing, and workflow edge-case analysis (proven via CVE-2026-27946).
+            </p>
+          </div>
+
+          <div class="reveal-el card-lift rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-obsidian-900 p-6 accent-border-hover">
+            <div class="flex items-center justify-between mb-4">
+              <span class="w-10 h-10 rounded-xl border accent-soft flex items-center justify-center">
+                <i data-lucide="code-2" class="w-5 h-5"></i>
+              </span>
+              <span class="font-mono text-xs text-slate-400">03</span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Security Tooling &amp; Remediation</h3>
+            <p class="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Python/Bash recon and defensive scripts, full-stack fluency (React, Express, Django, PostgreSQL), AI-assisted workflows, and clear developer fixes.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Security Research & Recognitions -->
+    <section id="recognitions" class="py-16 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-wider accent-text font-semibold">01 / Verified Impact</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">Security Research &amp; Recognitions</h2>
+        </div>
+        <p class="text-sm text-slate-600 dark:text-slate-400 max-w-md">
+          Authorized vulnerability research, reproducible proof-of-concept disclosures, and formal vendor acknowledgements.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-6">
+        <!-- Featured CVE Card -->
+        <article class="lg:col-span-2 rounded-2xl border border-slate-200 dark:border-slate-800 accent-border-hover bg-white dark:bg-obsidian-900 p-6 sm:p-7 flex flex-col justify-between shadow-sm transition-colors">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-4">
+              <span class="px-2.5 py-1 rounded-md font-mono text-xs font-bold bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/30">HIGH SEVERITY · GITHUB REVIEWED</span>
+              <span class="px-2.5 py-1 rounded-md font-mono text-xs font-semibold border accent-soft">CVE-2026-27946</span>
+              <span class="px-2.5 py-1 rounded-md font-mono text-xs text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-obsidian-800">GHSA-282g-fhmx-xf54</span>
+              <span class="px-2.5 py-1 rounded-md font-mono text-xs text-sky-700 dark:text-sky-300 bg-sky-500/10 border border-sky-500/25">CWE-862</span>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white">
+              ZITADEL <code class="font-mono text-base accent-text">UpdateHumanUser</code> API Authorization Bypass
+            </h3>
+            <p class="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+              Discovered and responsibly disclosed an improper permission-check vulnerability in ZITADEL's identity self-management API that allowed users to mark unverified email addresses and phone numbers as verified without completing the actual verification process.
+            </p>
+            <ul class="mt-4 space-y-1.5 text-sm text-slate-600 dark:text-slate-300">
+              <li class="flex items-start gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 accent-text shrink-0 mt-0.5"></i>
+                <span><strong class="text-slate-900 dark:text-white">Weakness &amp; Package:</strong> <code class="font-mono text-xs">CWE-862</code> (Missing Authorization) in <code class="font-mono text-xs">github.com/zitadel/zitadel</code> (Go).</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 accent-text shrink-0 mt-0.5"></i>
+                <span><strong class="text-slate-900 dark:text-white">Patched Releases:</strong> Fixed in <code class="font-mono text-xs">v4.11.1</code> and <code class="font-mono text-xs">v3.4.7</code> (affecting 2.43.0–2.71.19, 3.0.0–3.4.6, and 4.0.0–4.11.0).</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 accent-text shrink-0 mt-0.5"></i>
+                <span><strong class="text-slate-900 dark:text-white">Credit:</strong> Identified by <code class="font-mono text-xs">MhdAsfan</code> (Finder) during a security audit; published Feb 25, 2026 &amp; GitHub Reviewed Feb 28, 2026.</span>
+              </li>
+            </ul>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center gap-3">
+            <button id="openCveModalBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold accent-bg text-white transition-colors">
+              <i data-lucide="file-check-2" class="w-3.5 h-3.5"></i>
+              Read 1-Page Advisory Summary
+            </button>
+            <a href="https://github.com/advisories/GHSA-282g-fhmx-xf54" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 accent-border-hover transition-colors">
+              GitHub Advisory
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+            <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-27946" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 accent-border-hover transition-colors">
+              NVD Record
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- NASA & AWS Cards -->
+        <div class="flex flex-col gap-6">
+          <article class="flex-1 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-obsidian-900 p-6 hover:border-sky-500/40 transition-colors">
+            <div class="flex items-center justify-between mb-3">
+              <span class="w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-600 dark:text-sky-400">
+                <i data-lucide="award" class="w-5 h-5"></i>
+              </span>
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded-full bg-sky-500/10 text-sky-600 dark:text-sky-400 font-medium">Hall of Fame</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white">NASA Recognition</h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Formally listed in the NASA Hall of Fame and awarded a Letter of Recognition for responsible vulnerability disclosure and security research contributions.
+            </p>
+          </article>
+
+          <article class="flex-1 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-obsidian-900 p-6 hover:border-amber-500/40 transition-colors">
+            <div class="flex items-center justify-between mb-3">
+              <span class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-600 dark:text-amber-400">
+                <i data-lucide="shield-alert" class="w-5 h-5"></i>
+              </span>
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 font-medium">Acknowledgement</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white">AWS Security Thanks</h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Thanked by Amazon Web Services (AWS) for responsible vulnerability research and coordinated security disclosure.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Timeline Section -->
+    <section id="experience" class="py-16 sm:py-20 border-t border-slate-200/80 dark:border-slate-800/80 bg-slate-100/50 dark:bg-obsidian-900/40">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="mb-10">
+          <span class="font-mono text-xs uppercase tracking-wider accent-text font-semibold">02 / Career Timeline</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">Experience &amp; Security Research</h2>
+        </div>
+
+        <div class="relative pl-6 sm:pl-8 border-l-2 border-slate-200 dark:border-slate-800 space-y-6">
+          <!-- TCS -->
+          <div class="relative rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-obsidian-900 p-6 sm:p-7">
+            <span class="absolute -left-[33px] sm:-left-[41px] top-7 w-4 h-4 rounded-full accent-bg ring-4 ring-slate-50 dark:ring-obsidian-950"></span>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-200/80 dark:border-slate-800">
+              <div>
+                <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Associate — Application Testing &amp; Security</h3>
+                <p class="text-sm font-medium accent-text mt-0.5">Tata Consultancy Services (TCS) · Hyderabad, India</p>
+              </div>
+              <span class="font-mono text-xs px-3 py-1 rounded-full bg-slate-100 dark:bg-obsidian-800 text-slate-600 dark:text-slate-300 self-start sm:self-auto">
+                Mar 2026 – Nov 2026
+              </span>
+            </div>
+            <ul class="mt-4 grid sm:grid-cols-2 gap-3 text-sm text-slate-600 dark:text-slate-300">
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="chevron-right" class="w-4 h-4 accent-text shrink-0 mt-0.5"></i>
+                <span>Performed manual and automated application testing to assess functionality, identify defects, and investigate unexpected application behavior.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="chevron-right" class="w-4 h-4 accent-text shrink-0 mt-0.5"></i>
+                <span>Developed and tested REST API endpoints using Express.js, validating HTTP methods, parameters, responses, and access behavior across React.js and PostgreSQL.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="chevron-right" class="w-4 h-4 accent-text shrink-0 mt-0.5"></i>
+                <span>Analyzed HTTP requests, API responses, input handling, and application workflows during functional and security-oriented testing.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="chevron-right" class="w-4 h-4 accent-text shrink-0 mt-0.5"></i>
+                <span>Executed automated functional testing with Selenium and application/API performance testing with Apache JMeter.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Independent Security Researcher -->
+          <div class="relative rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-obsidian-900 p-6 sm:p-7">
+            <span class="absolute -left-[33px] sm:-left-[41px] top-7 w-4 h-4 rounded-full accent-bg ring-4 ring-slate-50 dark:ring-obsidian-950"></span>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-200/80 dark:border-slate-800">
+              <div>
+                <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Independent Security Researcher — Web &amp; API Security</h3>
+                <p class="text-sm font-medium accent-text mt-0.5">Authorized Bug Bounty &amp; Responsible Disclosure · Remote</p>
+              </div>
+              <span class="font-mono text-xs px-3 py-1 rounded-full border accent-soft self-start sm:self-auto">
+                Jan 2024 – Present
+              </span>
+            </div>
+            <ul class="mt-4 grid sm:grid-cols-2 gap-3 text-sm text-slate-600 dark:text-slate-300">
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="chevron-right" class="w-4 h-4 accent-text shrink-0 mt-0.5"></i>
+                <span>Conduct manual and tool-assisted testing across web apps and REST APIs targeting authentication, IAM, authorization, broken access control (IDOR/BOLA), and business logic flaws.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="chevron-right" class="w-4 h-4 accent-text shrink-0 mt-0.5"></i>
+                <span>Perform reconnaissance, subdomain enumeration, endpoint discovery, and attack-surface mapping using Subfinder, Amass, HTTPX, FFUF, Gobuster, Nuclei, Nmap, and Shodan.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="chevron-right" class="w-4 h-4 accent-text shrink-0 mt-0.5"></i>
+                <span>Intercept and analyze HTTP/HTTPS traffic in Burp Suite and Browser DevTools to validate access paths, confirm misconfigurations, and eliminate false positives.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="chevron-right" class="w-4 h-4 accent-text shrink-0 mt-0.5"></i>
+                <span>Develop reproducible Proof-of-Concept (PoC) evidence and clear vulnerability reports with technical impact and remediation guidance.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Bsoft & Forage -->
+          <div class="relative rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-obsidian-900 p-6 sm:p-7">
+            <span class="absolute -left-[33px] sm:-left-[41px] top-7 w-4 h-4 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-slate-50 dark:ring-obsidian-950"></span>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-200/80 dark:border-slate-800">
+              <div>
+                <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Cybersecurity Trainee — Ethical Hacking &amp; VAPT</h3>
+                <p class="text-sm font-medium accent-text mt-0.5">Bsoft (Bengaluru) &amp; Tata Cybersecurity Virtual Experience (Forage)</p>
+              </div>
+              <span class="font-mono text-xs px-3 py-1 rounded-full bg-slate-100 dark:bg-obsidian-800 text-slate-600 dark:text-slate-300 self-start sm:self-auto">
+                2024 – 2025
+              </span>
+            </div>
+            <p class="mt-4 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Completed structured hands-on training in information security fundamentals, ethical hacking, VAPT methodologies, reconnaissance, network scanning, service enumeration, Identity &amp; Access Management (IAM), and security assessment documentation.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Technical Skills -->
+    <section id="skills" class="py-16 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-wider accent-text font-semibold">03 / Capabilities</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">Core Technical Skills</h2>
+        </div>
+        <div id="skillFilters" class="flex flex-wrap gap-2" role="tablist" aria-label="Skill categories">
+          <button type="button" data-skill-filter="all" class="skill-tab active px-3.5 py-1.5 rounded-lg text-xs font-semibold accent-bg text-white transition-colors">All</button>
+          <button type="button" data-skill-filter="offensive" class="skill-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-200/70 dark:bg-obsidian-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-obsidian-700 transition-colors">VAPT &amp; API</button>
+          <button type="button" data-skill-filter="tools" class="skill-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-200/70 dark:bg-obsidian-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-obsidian-700 transition-colors">Recon &amp; Tools</button>
+          <button type="button" data-skill-filter="dev" class="skill-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-200/70 dark:bg-obsidian-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-obsidian-700 transition-colors">Dev &amp; Testing</button>
+          <button type="button" data-skill-filter="ai" class="skill-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-200/70 dark:bg-obsidian-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-obsidian-700 transition-colors">Platforms &amp; AI</button>
+        </div>
+      </div>
+
+      <div id="skillsGrid" class="grid md:grid-cols-2 gap-5"></div>
+    </section>
+
+    <!-- Mini Case Studies & Security Tooling -->
+    <section id="projects" class="py-16 sm:py-20 border-t border-slate-200/80 dark:border-slate-800/80 bg-slate-100/50 dark:bg-obsidian-900/40">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-wider accent-text font-semibold">04 / Mini Case Studies</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">Projects, Labs &amp; Security Tooling</h2>
+          </div>
+          <div id="projectFilters" class="flex flex-wrap gap-2" role="tablist" aria-label="Project categories">
+            <button type="button" data-project-filter="all" class="project-tab active px-3.5 py-1.5 rounded-lg text-xs font-semibold accent-bg text-white transition-colors">All</button>
+            <button type="button" data-project-filter="security" class="project-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-200/70 dark:bg-obsidian-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-obsidian-700 transition-colors">Security Tools</button>
+            <button type="button" data-project-filter="research" class="project-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-200/70 dark:bg-obsidian-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-obsidian-700 transition-colors">Research &amp; Labs</button>
+            <button type="button" data-project-filter="fullstack" class="project-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-200/70 dark:bg-obsidian-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-obsidian-700 transition-colors">Full-Stack</button>
+          </div>
+        </div>
+
+        <div id="projectsGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- Writing, Certifications & Education -->
+    <section id="writing" class="py-16 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6 space-y-16">
+      <!-- Medium Writing -->
+      <div>
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-wider accent-text font-semibold">05 / Technical Writing</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">Security Articles on Medium</h2>
+          </div>
+          <a href="https://medium.com/@MuhammedAsfan" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-semibold accent-text hover:underline">
+            View all posts on Medium
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-5">
+          <a href="https://medium.com/@MuhammedAsfan" target="_blank" rel="noopener noreferrer" class="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-obsidian-900 p-6 accent-border-hover transition-all">
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md border accent-soft">Offensive Security &amp; WAF</span>
+            <h3 class="mt-3 text-lg font-bold text-slate-900 dark:text-white transition-colors">
+              Authentication Bypass via HTTP Headers, WAF Bypass Checklists &amp; Web Exploitation
+            </h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Practical deep-dive technical guides covering Authentication Bypass via Information Disclosure in HTTP Headers, WAFs &amp; WAF Bypass Checklists, Path Traversal, SSRF, and XSS Payload Crafting.
+            </p>
+          </a>
+
+          <a href="https://medium.com/@MuhammedAsfan" target="_blank" rel="noopener noreferrer" class="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-obsidian-900 p-6 hover:border-sky-500/50 transition-all">
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-sky-500/10 text-sky-700 dark:text-sky-300">Protocols &amp; DevSecOps</span>
+            <h3 class="mt-3 text-lg font-bold text-slate-900 dark:text-white transition-colors">
+              SSL/TLS Fundamentals &amp; CI/CD Pipeline Security
+            </h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Accessible technical breakdowns of transport-layer security, handshake mechanics, and securing CI/CD pipelines for developers and security practitioners.
+            </p>
+          </a>
+        </div>
+      </div>
+
+      <!-- Certifications & Education Grid -->
+      <div class="grid lg:grid-cols-12 gap-8 pt-4">
+        <div class="lg:col-span-7">
+          <span class="font-mono text-xs uppercase tracking-wider accent-text font-semibold">06 / Credentials</span>
+          <h2 class="text-2xl font-bold text-slate-900 dark:text-white mt-1 mb-5">Certifications</h2>
+          <div class="grid sm:grid-cols-2 gap-3.5">
+            <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-obsidian-900">
+              <div class="text-sm font-semibold text-slate-900 dark:text-white">Certified Network Security Practitioner (CNSP)</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">SecOps Group / PentestingExams</div>
+            </div>
+            <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-obsidian-900">
+              <div class="text-sm font-semibold text-slate-900 dark:text-white">Certified Cybersecurity Educator Professional (CCEP)</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">Red Team Leaders</div>
+            </div>
+            <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-obsidian-900">
+              <div class="text-sm font-semibold text-slate-900 dark:text-white">Google Cybersecurity Professional Certificate</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">Google</div>
+            </div>
+            <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-obsidian-900">
+              <div class="text-sm font-semibold text-slate-900 dark:text-white">Claude Certified Associate – Foundations (CCAO-F)</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">Anthropic</div>
+            </div>
+            <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-obsidian-900">
+              <div class="text-sm font-semibold text-slate-900 dark:text-white">Build with Gemini</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">Google Cloud</div>
+            </div>
+            <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-obsidian-900">
+              <div class="text-sm font-semibold text-slate-900 dark:text-white">Hands-On Labs &amp; Training</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">TryHackMe Cybersecurity Training · Ethical Hacking Essentials (EHE) · Tata Forage · Infosys</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <span class="font-mono text-xs uppercase tracking-wider accent-text font-semibold">07 / Academics</span>
+          <h2 class="text-2xl font-bold text-slate-900 dark:text-white mt-1 mb-5">Education &amp; Languages</h2>
+          <div class="space-y-4">
+            <div class="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-obsidian-900">
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="text-sm font-bold text-slate-900 dark:text-white">B.Sc. in Computer Science</h3>
+                <span class="font-mono text-[11px] accent-text shrink-0">2021 – 2024</span>
+              </div>
+              <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">RSM SNDP College, University of Calicut</p>
+              <p class="font-mono text-[11px] text-slate-500 mt-2">CGPA: 6.25 / 10 (62.5%)</p>
+            </div>
+
+            <div class="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-obsidian-900">
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="text-sm font-bold text-slate-900 dark:text-white">Higher Secondary — Computer Science</h3>
+                <span class="font-mono text-[11px] accent-text shrink-0">2021</span>
+              </div>
+              <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">DHSE Kerala</p>
+              <p class="font-mono text-[11px] text-slate-500 mt-2">Score: 94.58%</p>
+            </div>
+
+            <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-obsidian-900/70 flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-700 dark:text-slate-300">Languages</span>
+              <span class="font-mono text-xs text-slate-600 dark:text-slate-400">English · Malayalam · Hindi</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Terminal Section -->
+    <section id="terminal" class="py-16 sm:py-20 border-t border-slate-200/80 dark:border-slate-800/80 bg-slate-100/50 dark:bg-obsidian-900/40">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6">
+        <div class="text-center mb-8">
+          <span class="font-mono text-xs uppercase tracking-wider accent-text font-semibold">08 / Interactive Shell</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">Query My Profile via Terminal</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-2">Type a command below or tap a quick command to inspect my background.</p>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-950 text-slate-100 shadow-2xl overflow-hidden font-mono text-xs sm:text-[13px]">
+          <div class="flex items-center justify-between px-4 py-3 border-b border-slate-800 bg-slate-900">
+            <div class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+            </div>
+            <span class="text-[11px] text-slate-400">asfan@portfolio: ~</span>
+            <button id="clearTermBtn" type="button" class="text-[11px] text-slate-400 hover:text-white transition-colors">clear</button>
+          </div>
+          <div id="termOutput" class="p-5 h-64 overflow-y-auto space-y-2.5 leading-relaxed" aria-live="polite"></div>
+          <form id="termForm" class="flex items-center gap-2 px-5 py-3.5 border-t border-slate-800 bg-slate-900/70">
+            <span class="accent-text font-semibold shrink-0">asfan@portfolio:~$</span>
+            <input id="termInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type 'help' and press Enter..." aria-label="Terminal command input" class="w-full bg-transparent text-slate-100 placeholder-slate-500 focus:outline-none" />
+          </form>
+        </div>
+
+        <div id="termQuick" class="mt-4 flex flex-wrap items-center justify-center gap-2">
+          <button type="button" data-cmd="help" class="term-quick-btn px-3 py-1.5 rounded-lg font-mono text-xs border border-slate-300 dark:border-slate-700 bg-white dark:bg-obsidian-900 text-slate-700 dark:text-slate-300 accent-border-hover transition-colors">help</button>
+          <button type="button" data-cmd="whoami" class="term-quick-btn px-3 py-1.5 rounded-lg font-mono text-xs border border-slate-300 dark:border-slate-700 bg-white dark:bg-obsidian-900 text-slate-700 dark:text-slate-300 accent-border-hover transition-colors">whoami</button>
+          <button type="button" data-cmd="cve" class="term-quick-btn px-3 py-1.5 rounded-lg font-mono text-xs border border-slate-300 dark:border-slate-700 bg-white dark:bg-obsidian-900 text-slate-700 dark:text-slate-300 accent-border-hover transition-colors">cve</button>
+          <button type="button" data-cmd="skills" class="term-quick-btn px-3 py-1.5 rounded-lg font-mono text-xs border border-slate-300 dark:border-slate-700 bg-white dark:bg-obsidian-900 text-slate-700 dark:text-slate-300 accent-border-hover transition-colors">skills</button>
+          <button type="button" data-cmd="experience" class="term-quick-btn px-3 py-1.5 rounded-lg font-mono text-xs border border-slate-300 dark:border-slate-700 bg-white dark:bg-obsidian-900 text-slate-700 dark:text-slate-300 accent-border-hover transition-colors">experience</button>
+          <button type="button" data-cmd="achievements" class="term-quick-btn px-3 py-1.5 rounded-lg font-mono text-xs border border-slate-300 dark:border-slate-700 bg-white dark:bg-obsidian-900 text-slate-700 dark:text-slate-300 accent-border-hover transition-colors">achievements</button>
+          <button type="button" data-cmd="neofetch" class="term-quick-btn px-3 py-1.5 rounded-lg font-mono text-xs border border-slate-300 dark:border-slate-700 bg-white dark:bg-obsidian-900 text-slate-700 dark:text-slate-300 accent-border-hover transition-colors">neofetch</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 sm:py-20 border-t border-slate-200/80 dark:border-slate-800/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-5 space-y-5">
+            <div>
+              <span class="font-mono text-xs uppercase tracking-wider accent-text font-semibold">09 / Connect</span>
+              <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">Get In Touch</h2>
+              <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Open to VAPT, Application Security, API Security, and Junior Cyber Red / Purple Team roles across the UAE (Dubai / Abu Dhabi) and India.
+              </p>
+            </div>
+
+            <div class="space-y-3">
+              <div class="flex items-center justify-between p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-obsidian-900">
+                <div class="flex items-center gap-3 min-w-0">
+                  <i data-lucide="mail" class="w-4 h-4 accent-text shrink-0"></i>
+                  <div class="min-w-0">
+                    <div class="text-[11px] text-slate-500">Email</div>
+                    <div class="text-sm font-medium text-slate-900 dark:text-white truncate">muhammedasfan.p@gmail.com</div>
+                  </div>
+                </div>
+                <button type="button" data-copy="muhammedasfan.p@gmail.com" class="copy-btn px-2.5 py-1.5 rounded-lg text-xs font-medium accent-text hover:bg-slate-100 dark:hover:bg-obsidian-800 transition-colors">Copy</button>
+              </div>
+
+              <div class="flex items-center justify-between p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-obsidian-900">
+                <div class="flex items-center gap-3">
+                  <i data-lucide="phone" class="w-4 h-4 accent-text shrink-0"></i>
+                  <div>
+                    <div class="text-[11px] text-slate-500">Phone / WhatsApp</div>
+                    <div class="text-sm font-medium text-slate-900 dark:text-white">+91 9946386724</div>
+                  </div>
+                </div>
+                <button type="button" data-copy="+91 9946386724" class="copy-btn px-2.5 py-1.5 rounded-lg text-xs font-medium accent-text hover:bg-slate-100 dark:hover:bg-obsidian-800 transition-colors">Copy</button>
+              </div>
+
+              <div class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-obsidian-900">
+                <i data-lucide="map-pin" class="w-4 h-4 accent-text shrink-0"></i>
+                <div>
+                  <div class="text-[11px] text-slate-500">Location</div>
+                  <div class="text-sm font-medium text-slate-900 dark:text-white">Kozhikode, Kerala, India · Relocating to UAE</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <form id="contactForm" class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-obsidian-900 p-6 sm:p-7 space-y-4">
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="senderName" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Your Name</label>
+                  <input id="senderName" name="name" type="text" required placeholder="Recruiter or team name" class="w-full px-3.5 py-2.5 rounded-lg text-sm border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-obsidian-950 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/40" />
+                </div>
+                <div>
+                  <label for="senderEmail" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Your Email</label>
+                  <input id="senderEmail" name="email" type="email" required placeholder="you@company.com" class="w-full px-3.5 py-2.5 rounded-lg text-sm border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-obsidian-950 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/40" />
+                </div>
+              </div>
+              <div>
+                <label for="senderSubject" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Subject</label>
+                <input id="senderSubject" name="subject" type="text" required placeholder="VAPT / AppSec Role or Security Collaboration" class="w-full px-3.5 py-2.5 rounded-lg text-sm border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-obsidian-950 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/40" />
+              </div>
+              <div>
+                <label for="senderMessage" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Message</label>
+                <textarea id="senderMessage" name="message" rows="4" required placeholder="Share role details, assessment scope, or interview availability..." class="w-full px-3.5 py-2.5 rounded-lg text-sm border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-obsidian-950 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/40 resize-y"></textarea>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <button type="submit" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold accent-bg text-white shadow-sm transition-colors">
+                  <i data-lucide="send" class="w-4 h-4"></i>
+                  Compose Email Draft
+                </button>
+                <span class="text-xs text-slate-500 dark:text-slate-400">Opens your email client &amp; copies a backup to clipboard.</span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  &lt;/main&gt;
+
+  &lt;!-- Footer --&gt;
+  &lt;footer class=&quot;border-t border-slate-200/80 dark:border-slate-800/80 py-8&quot;&gt;
+    &lt;div class=&quot;max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400&quot;&gt;
+      &lt;div&gt;© 2026 Muhammed Asfan P. All rights reserved.&lt;/div&gt;
+      &lt;div class=&quot;flex items-center gap-5&quot;&gt;
+        &lt;a href=&quot;https://github.com/MhdAsfan&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot; class=&quot;hover:text-slate-900 dark:hover:text-white transition-colors&quot;&gt;GitHub&lt;/a&gt;
+        &lt;a href=&quot;https://linkedin.com/in/mhdasfan&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot; class=&quot;hover:text-slate-900 dark:hover:text-white transition-colors&quot;&gt;LinkedIn&lt;/a&gt;
+        &lt;a href=&quot;https://medium.com/@MuhammedAsfan&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot; class=&quot;hover:text-slate-900 dark:hover:text-white transition-colors&quot;&gt;Medium&lt;/a&gt;
+        &lt;a href=&quot;#top&quot; class=&quot;hover:text-slate-900 dark:hover:text-white transition-colors&quot;&gt;Back to top ↑&lt;/a&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/footer&gt;
+
+  &lt;!-- Floating Back to Top --&gt;
+  &lt;button id=&quot;backToTop&quot; type=&quot;button&quot; aria-label=&quot;Scroll back to top&quot; class=&quot;hidden fixed bottom-6 right-6 z-40 w-10 h-10 rounded-full accent-bg text-white shadow-lg items-center justify-center transition-transform hover:scale-105&quot;&gt;
+    &lt;i data-lucide=&quot;arrow-up&quot; class=&quot;w-4 h-4&quot;&gt;&lt;/i&gt;
+  &lt;/button&gt;
+
+  &lt;!-- CVE Advisory Modal --&gt;
+  &lt;div id=&quot;cveModal&quot; class=&quot;hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm&quot; role=&quot;dialog&quot; aria-modal=&quot;true&quot; aria-labelledby=&quot;cveModalTitle&quot;&gt;
+    &lt;div class=&quot;w-full max-w-xl rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-obsidian-900 shadow-2xl overflow-hidden&quot;&gt;
+      &lt;div class=&quot;flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-800&quot;&gt;
+        &lt;div&gt;
+          &lt;span class=&quot;font-mono text-xs text-rose-500 font-semibold&quot;&gt;1-PAGE SANITIZED ADVISORY SUMMARY&lt;/span&gt;
+          &lt;h3 id=&quot;cveModalTitle&quot; class=&quot;text-lg font-bold text-slate-900 dark:text-white mt-0.5&quot;&gt;CVE-2026-27946 — ZITADEL&lt;/h3&gt;
+        &lt;/div&gt;
+        &lt;button type=&quot;button&quot; data-close-modal=&quot;cveModal&quot; aria-label=&quot;Close advisory modal&quot; class=&quot;p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-obsidian-800&quot;&gt;
+          &lt;i data-lucide=&quot;x&quot; class=&quot;w-4 h-4&quot;&gt;&lt;/i&gt;
+        &lt;/button&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;p-6 space-y-4 text-sm text-slate-600 dark:text-slate-300 max-h-[72vh] overflow-y-auto&quot;&gt;
+        &lt;div class=&quot;grid grid-cols-2 sm:grid-cols-3 gap-2.5 font-mono text-xs&quot;&gt;
+          &lt;div class=&quot;p-3 rounded-lg bg-slate-50 dark:bg-obsidian-950 border border-slate-200 dark:border-slate-800&quot;&gt;
+            &lt;div class=&quot;text-slate-500&quot;&gt;GHSA ID&lt;/div&gt;
+            &lt;div class=&quot;text-slate-900 dark:text-white font-semibold mt-0.5&quot;&gt;GHSA-282g-fhmx-xf54&lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;p-3 rounded-lg bg-slate-50 dark:bg-obsidian-950 border border-slate-200 dark:border-slate-800&quot;&gt;
+            &lt;div class=&quot;text-slate-500&quot;&gt;Weakness&lt;/div&gt;
+            &lt;div class=&quot;text-slate-900 dark:text-white font-semibold mt-0.5&quot;&gt;CWE-862 (AuthZ)&lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;p-3 rounded-lg bg-slate-50 dark:bg-obsidian-950 border border-slate-200 dark:border-slate-800 col-span-2 sm:col-span-1&quot;&gt;
+            &lt;div class=&quot;text-slate-500&quot;&gt;Published / Updated&lt;/div&gt;
+            &lt;div class=&quot;text-slate-900 dark:text-white font-semibold mt-0.5&quot;&gt;Feb 25 / Apr 1, 2026&lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;p-3 rounded-lg bg-slate-50 dark:bg-obsidian-950 border border-slate-200 dark:border-slate-800 font-mono text-[11px] break-all&quot;&gt;
+          &lt;span class=&quot;text-slate-500&quot;&gt;CVSS v4.0: &lt;/span&gt;
+          &lt;span class=&quot;accent-text font-semibold&quot;&gt;CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:A/VC:N/VI:H/VA:N/SC:N/SI:H/SA:N&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div&gt;
+          &lt;h4 class=&quot;font-semibold text-slate-900 dark:text-white mb-1&quot;&gt;Scope &amp;amp; Root Cause&lt;/h4&gt;
+          &lt;p&gt;In &lt;code class=&quot;font-mono text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-obsidian-800 accent-text&quot;&gt;github.com/zitadel/zitadel&lt;/code&gt; (Go), an improper permission check in the &lt;code class=&quot;font-mono text-xs&quot;&gt;UpdateHumanUser&lt;/code&gt; self-management API allowed users to set the verified flag on their own email address and phone number without completing verification.&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div&gt;
+          &lt;h4 class=&quot;font-semibold text-slate-900 dark:text-white mb-1&quot;&gt;Security Impact&lt;/h4&gt;
+          &lt;p&gt;Allowed users to claim verified ownership of email addresses or phone numbers they did not control, potentially bypassing email-based security policies (High Integrity impact on both vulnerable and subsequent systems).&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;grid sm:grid-cols-2 gap-3 text-xs&quot;&gt;
+          &lt;div class=&quot;p-3 rounded-lg bg-slate-50 dark:bg-obsidian-950 border border-slate-200 dark:border-slate-800&quot;&gt;
+            &lt;div class=&quot;font-semibold text-slate-900 dark:text-white mb-1&quot;&gt;Affected Versions&lt;/div&gt;
+            &lt;ul class=&quot;font-mono space-y-0.5 text-slate-600 dark:text-slate-400&quot;&gt;
+              &lt;li&gt;• 4.x: 4.0.0 – 4.11.0&lt;/li&gt;
+              &lt;li&gt;• 3.x: 3.0.0 – 3.4.6&lt;/li&gt;
+              &lt;li&gt;• 2.x: 2.43.0 – 2.71.19&lt;/li&gt;
+            &lt;/ul&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;p-3 rounded-lg bg-slate-50 dark:bg-obsidian-950 border border-slate-200 dark:border-slate-800&quot;&gt;
+            &lt;div class=&quot;font-semibold text-slate-900 dark:text-white mb-1&quot;&gt;Patched Versions &amp;amp; Fix&lt;/div&gt;
+            &lt;ul class=&quot;font-mono space-y-0.5 text-slate-600 dark:text-slate-400&quot;&gt;
+              &lt;li&gt;• 4.x: &amp;gt;= 4.11.1&lt;/li&gt;
+              &lt;li&gt;• 3.x / 2.x: &amp;gt;= 3.4.7&lt;/li&gt;
+              &lt;li&gt;• Commit: zitadel/zitadel@0261536&lt;/li&gt;
+            &lt;/ul&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;flex flex-wrap gap-2 pt-1 text-xs font-medium&quot;&gt;
+          &lt;a href=&quot;https://github.com/zitadel/zitadel/releases/tag/v4.11.1&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot; class=&quot;accent-text hover:underline&quot;&gt;Release v4.11.1 ↗&lt;/a&gt;
+          &lt;span class=&quot;text-slate-400&quot;&gt;·&lt;/span&gt;
+          &lt;a href=&quot;https://github.com/zitadel/zitadel/releases/tag/v3.4.7&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot; class=&quot;accent-text hover:underline&quot;&gt;Release v3.4.7 ↗&lt;/a&gt;
+          &lt;span class=&quot;text-slate-400&quot;&gt;·&lt;/span&gt;
+          &lt;a href=&quot;https://nvd.nist.gov/vuln/detail/CVE-2026-27946&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot; class=&quot;accent-text hover:underline&quot;&gt;NVD Entry ↗&lt;/a&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;px-6 py-4 border-t border-slate-200 dark:border-slate-800 flex justify-end gap-2 bg-slate-50 dark:bg-obsidian-950/50&quot;&gt;
+        &lt;button type=&quot;button&quot; data-close-modal=&quot;cveModal&quot; class=&quot;px-4 py-2 rounded-lg text-xs font-semibold bg-slate-200 dark:bg-obsidian-800 text-slate-800 dark:text-slate-200 hover:bg-slate-300 dark:hover:bg-obsidian-700&quot;&gt;Close&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;!-- Resume Summary Modal --&gt;
+  &lt;div id=&quot;resumeModal&quot; class=&quot;hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm&quot; role=&quot;dialog&quot; aria-modal=&quot;true&quot; aria-labelledby=&quot;resumeModalTitle&quot;&gt;
+    &lt;div class=&quot;w-full max-w-2xl rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-obsidian-900 shadow-2xl overflow-hidden max-h-[88vh] flex flex-col&quot;&gt;
+      &lt;div class=&quot;flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-800 shrink-0&quot;&gt;
+        &lt;div&gt;
+          &lt;span class=&quot;font-mono text-xs accent-text font-semibold&quot;&gt;ATS RESUME SNAPSHOT&lt;/span&gt;
+          &lt;h3 id=&quot;resumeModalTitle&quot; class=&quot;text-lg font-bold text-slate-900 dark:text-white mt-0.5&quot;&gt;Muhammed Asfan P — Cybersecurity&lt;/h3&gt;
+        &lt;/div&gt;
+        &lt;button type=&quot;button&quot; data-close-modal=&quot;resumeModal&quot; aria-label=&quot;Close resume modal&quot; class=&quot;p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-obsidian-800&quot;&gt;
+          &lt;i data-lucide=&quot;x&quot; class=&quot;w-4 h-4&quot;&gt;&lt;/i&gt;
+        &lt;/button&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;p-6 overflow-y-auto space-y-4 text-sm text-slate-600 dark:text-slate-300&quot;&gt;
+        &lt;p class=&quot;leading-relaxed&quot;&gt;
+          Cybersecurity researcher and Computer Science graduate with hands-on experience in application testing (TCS), independent web &amp;amp; API security research (2024–Present), vulnerability assessment, and full-stack development (React.js, Express.js, Python, Django, PostgreSQL).
+        &lt;/p&gt;
+        &lt;div class=&quot;grid sm:grid-cols-2 gap-3 text-xs&quot;&gt;
+          &lt;div class=&quot;p-3.5 rounded-xl bg-slate-50 dark:bg-obsidian-950 border border-slate-200 dark:border-slate-800&quot;&gt;
+            &lt;div class=&quot;font-semibold text-slate-900 dark:text-white mb-1&quot;&gt;Key Recognitions&lt;/div&gt;
+            &lt;ul class=&quot;space-y-1&quot;&gt;
+              &lt;li&gt;• CVE-2026-27946 (ZITADEL · High)&lt;/li&gt;
+              &lt;li&gt;• NASA Hall of Fame &amp;amp; Letter&lt;/li&gt;
+              &lt;li&gt;• AWS Security Acknowledgement&lt;/li&gt;
+            &lt;/ul&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;p-3.5 rounded-xl bg-slate-50 dark:bg-obsidian-950 border border-slate-200 dark:border-slate-800&quot;&gt;
+            &lt;div class=&quot;font-semibold text-slate-900 dark:text-white mb-1&quot;&gt;Target Roles &amp;amp; Availability&lt;/div&gt;
+            &lt;ul class=&quot;space-y-1&quot;&gt;
+              &lt;li&gt;• VAPT / AppSec / API Security&lt;/li&gt;
+              &lt;li&gt;• Junior Red / Purple Team&lt;/li&gt;
+              &lt;li&gt;• Immediate Joiner (UAE / India)&lt;/li&gt;
+            &lt;/ul&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;p-3.5 rounded-xl border accent-soft text-xs&quot;&gt;
+          &lt;strong class=&quot;text-slate-900 dark:text-white&quot;&gt;Core Stack:&lt;/strong&gt; Burp Suite, OWASP ZAP, Nmap, Wireshark, Nuclei, FFUF, Subfinder, Amass, HTTPX, SQLmap, Python, Bash, React.js, Express.js, Django, PostgreSQL, Selenium, Apache JMeter.
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;px-6 py-4 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 bg-slate-50 dark:bg-obsidian-950/50 shrink-0&quot;&gt;
+        &lt;button id=&quot;copyResumeContactBtn&quot; type=&quot;button&quot; class=&quot;inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 accent-border-hover&quot;&gt;
+          &lt;i data-lucide=&quot;copy&quot; class=&quot;w-3.5 h-3.5&quot;&gt;&lt;/i&gt;
+          Copy Contact Block
+        &lt;/button&gt;
+        &lt;div class=&quot;flex items-center gap-2&quot;&gt;
+          &lt;button id=&quot;printPortfolioBtn&quot; type=&quot;button&quot; class=&quot;inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold accent-bg text-white&quot;&gt;
+            &lt;i data-lucide=&quot;printer&quot; class=&quot;w-3.5 h-3.5&quot;&gt;&lt;/i&gt;
+            Print / Save PDF
+          &lt;/button&gt;
+          &lt;button type=&quot;button&quot; data-close-modal=&quot;resumeModal&quot; class=&quot;px-4 py-2 rounded-lg text-xs font-semibold bg-slate-200 dark:bg-obsidian-800 text-slate-800 dark:text-slate-200&quot;&gt;Close&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;!-- Toast Notification --&gt;
+  &lt;div id=&quot;toast&quot; class=&quot;fixed bottom-5 left-5 z-50 hidden items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-obsidian-800 border border-slate-700 text-white text-xs font-medium shadow-xl&quot;&gt;
+    &lt;i data-lucide=&quot;check&quot; class=&quot;w-4 h-4 accent-text&quot;&gt;&lt;/i&gt;
+    &lt;span id=&quot;toastText&quot;&gt;Copied to clipboard&lt;/span&gt;
+  &lt;/div&gt;
+
+  &lt;script&gt;
+    const SKILL_GROUPS = [
+      {
+        category: &#39;offensive&#39;,
+        title: &#39;VAPT, Web &amp; API Security&#39;,
+        icon: &#39;shield&#39;,
+        items: [
+          &#39;Vulnerability Assessment&#39;, &#39;Penetration Testing Fundamentals&#39;, &#39;Web Application Security&#39;,
+          &#39;REST API Security Testing&#39;, &#39;OWASP Top 10&#39;, &#39;OWASP API Security Top 10&#39;,
+          &#39;IAM &amp; Authorization Testing&#39;, &#39;Broken Access Control&#39;, &#39;IDOR &amp; BOLA&#39;,
+          &#39;Business Logic Vulnerabilities&#39;, &#39;SQL Injection (SQLi)&#39;, &#39;Cross-Site Scripting (XSS)&#39;,
+          &#39;SSRF &amp; Path Traversal&#39;, &#39;WAF Bypass Analysis&#39;, &#39;PoC Development&#39;, &#39;Responsible Disclosure&#39;
+        ]
+      },
+      {
+        category: &#39;offensive&#39;,
+        title: &#39;Defensive &amp; Traffic Analysis&#39;,
+        icon: &#39;activity&#39;,
+        items: [
+          &#39;HTTP/HTTPS Request &amp; Response Analysis&#39;, &#39;Traffic Anomaly Investigation&#39;,
+          &#39;Packet &amp; Protocol Analysis (TCP/IP, DNS, SSL/TLS)&#39;, &#39;Attack-Surface Mapping&#39;,
+          &#39;Exposed Resource &amp; Endpoint Discovery&#39;, &#39;WAF Alert &amp; Log Review Fundamentals&#39;,
+          &#39;Remediation Guidance&#39;, &#39;Security Reporting&#39;
+        ]
+      },
+      {
+        category: &#39;tools&#39;,
+        title: &#39;Reconnaissance &amp; Security Tools&#39;,
+        icon: &#39;terminal&#39;,
+        items: [
+          &#39;Burp Suite&#39;, &#39;OWASP ZAP&#39;, &#39;Wireshark&#39;, &#39;Nmap&#39;, &#39;Nuclei&#39;, &#39;FFUF&#39;,
+          &#39;Gobuster&#39;, &#39;Subfinder&#39;, &#39;Amass&#39;, &#39;HTTPX&#39;, &#39;SQLmap&#39;, &#39;Dalfox&#39;,
+          &#39;Metasploit&#39;, &#39;Shodan&#39;, &#39;Browser DevTools&#39;
+        ]
+      },
+      {
+        category: &#39;dev&#39;,
+        title: &#39;Programming, Databases &amp; QA&#39;,
+        icon: &#39;code-2&#39;,
+        items: [
+          &#39;Python&#39;, &#39;Bash&#39;, &#39;JavaScript&#39;, &#39;Java&#39;, &#39;C&#39;, &#39;SQL&#39;,
+          &#39;React.js&#39;, &#39;Express.js&#39;, &#39;Django&#39;, &#39;REST APIs&#39;, &#39;HTML &amp; CSS&#39;,
+          &#39;PostgreSQL&#39;, &#39;MongoDB&#39;, &#39;Selenium&#39;, &#39;Apache JMeter&#39;, &#39;Functional &amp; API Testing&#39;
+        ]
+      },
+      {
+        category: &#39;ai&#39;,
+        title: &#39;Platforms &amp; AI Security Workflow&#39;,
+        icon: &#39;cpu&#39;,
+        items: [
+          &#39;Linux &amp; Kali Linux&#39;, &#39;Windows 11 / WSL2&#39;, &#39;Generative AI Fundamentals&#39;,
+          &#39;LLM Fundamentals&#39;, &#39;Prompt Engineering&#39;, &#39;AI-Assisted Security Research&#39;,
+          &#39;Claude &amp; Claude Code&#39;, &#39;Google Gemini&#39;
+        ]
+      }
+    ];
+
+    const PROJECTS = [
+      {
+        category: &#39;security&#39;,
+        badge: &#39;Role: Penetration Tester / VAPT&#39;,
+        title: &#39;network-scanner&#39;,
+        problem: &#39;Manual host discovery and port enumeration across test scopes was slow and error-prone.&#39;,
+        action: &#39;Built a Python reconnaissance utility to automate host discovery, port scanning, and service mapping.&#39;,
+        outcome: &#39;Turned early-stage attack-surface mapping into repeatable, structured output for faster triage.&#39;,
+        tags: [&#39;Python&#39;, &#39;Nmap&#39;, &#39;Attack Surface&#39;],
+        repoUrl: &#39;https://github.com/MhdAsfan/network-scanner&#39;
+      },
+      {
+        category: &#39;security&#39;,
+        badge: &#39;Role: Defensive / SOC &amp; Purple Team&#39;,
+        title: &#39;keylogger-scanner&#39;,
+        problem: &#39;Needed a lightweight endpoint check to spot suspicious monitoring behavior or keylogger processes.&#39;,
+        action: &#39;Developed a Python defensive utility to inspect active processes and flag anomalous hooks.&#39;,
+        outcome: &#39;Demonstrates defensive endpoint detection thinking alongside offensive web/API testing.&#39;,
+        tags: [&#39;Python&#39;, &#39;Endpoint Security&#39;, &#39;Detection&#39;],
+        repoUrl: &#39;https://github.com/MhdAsfan/keylogger-scanner&#39;
+      },
+      {
+        category: &#39;research&#39;,
+        badge: &#39;Role: Web &amp; API Security Researcher&#39;,
+        title: &#39;Writeups &amp; bugbounty-cheatsheet&#39;,
+        problem: &#39;Ad-hoc testing misses edge cases across authentication, IDOR/BOLA, and business logic flows.&#39;,
+        action: &#39;Documented structured CTF walkthroughs, PoC exploitation notes, and repeatable API checklists.&#39;,
+        outcome: &#39;Created a living public methodology repo used during authorized web/API assessments.&#39;,
+        tags: [&#39;Web/API&#39;, &#39;Checklists&#39;, &#39;PoC Notes&#39;],
+        repoUrl: &#39;https://github.com/MhdAsfan/bugbounty-cheatsheet&#39;,
+        secondaryUrl: &#39;https://github.com/MhdAsfan/Writeups&#39;,
+        secondaryLabel: &#39;Writeups&#39;
+      },
+      {
+        category: &#39;research&#39;,
+        badge: &#39;Role: Application Security / VAPT&#39;,
+        title: &#39;Web Application Security Labs&#39;,
+        problem: &#39;Validating OWASP Top 10 exploit chains and remediation patterns in safe, controlled targets.&#39;,
+        action: &#39;Intercepted and modified HTTP/HTTPS traffic in Burp Suite across OWASP Juice Shop and DVWA.&#39;,
+        outcome: &#39;Practiced end-to-end validation of SQLi, XSS, auth weaknesses, and broken access control.&#39;,
+        tags: [&#39;Burp Suite&#39;, &#39;OWASP Juice Shop&#39;, &#39;DVWA&#39;],
+        repoUrl: &#39;https://github.com/MhdAsfan&#39;
+      },
+      {
+        category: &#39;fullstack&#39;,
+        badge: &#39;Role: AppSec &amp; Full-Stack Dev&#39;,
+        title: &#39;Full-Stack REST API Applications&#39;,
+        problem: &#39;Understanding backend API security requires building real endpoints, schemas, and auth flows.&#39;,
+        action: &#39;Built and tested REST APIs with React.js, Express.js, and PostgreSQL with functional/API validation.&#39;,
+        outcome: &#39;Strengthened ability to read developer codebases and write practical remediation guidance.&#39;,
+        tags: [&#39;React.js&#39;, &#39;Express.js&#39;, &#39;PostgreSQL&#39;, &#39;REST APIs&#39;],
+        repoUrl: &#39;https://github.com/MhdAsfan&#39;
+      },
+      {
+        category: &#39;fullstack&#39;,
+        badge: &#39;Role: Backend &amp; Secure Coding&#39;,
+        title: &#39;Python &amp; Django Web Systems&#39;,
+        problem: &#39;Designing database-driven web workflows with clean routing, models, and input validation.&#39;,
+        action: &#39;Implemented Django models, views, URL routing, templates, and functional testing workflows.&#39;,
+        outcome: &#39;Built full-stack fluency that translates directly into web application security reviews.&#39;,
+        tags: [&#39;Python&#39;, &#39;Django&#39;, &#39;PostgreSQL&#39;],
+        repoUrl: &#39;https://github.com/MhdAsfan&#39;
+      }
+    ];
+
+    const TERMINAL_COMMANDS = {
+      help: [
+        &#39;Available commands:&#39;,
+        &#39;  whoami        — Profile summary &amp; target roles&#39;,
+        &#39;  cve           — Technical breakdown of CVE-2026-27946&#39;,
+        &#39;  skills        — Core offensive, defensive &amp; dev stack&#39;,
+        &#39;  experience    — TCS, Independent Research &amp; Bsoft timeline&#39;,
+        &#39;  achievements  — CVE, NASA Hall of Fame &amp; AWS Thanks&#39;,
+        &#39;  contact       — Direct email, phone &amp; social links&#39;,
+        &#39;  neofetch      — System-style profile overview&#39;,
+        &#39;  clear         — Clear terminal output&#39;
+      ],
+      whoami: [
+        &#39;Muhammed Asfan P (MhdAsfan)&#39;,
+        &#39;Role Focus : VAPT | Application Security | Web &amp; API Security | Junior Red/Purple Team&#39;,
+        &#39;Location   : Kozhikode, Kerala, India (Immediate Relocation → Dubai / Abu Dhabi, UAE)&#39;,
+        &#39;Mindset    : Continuous learner focused on IDOR/BOLA, business logic flaws &amp; AI security.&#39;
+      ],
+      cve: [
+        &#39;[HIGH · GitHub Reviewed] CVE-2026-27946 | GHSA-282g-fhmx-xf54&#39;,
+        &#39;Package    : github.com/zitadel/zitadel (Go) | Weakness: CWE-862 (Missing Authorization)&#39;,
+        &#39;CVSS v4.0  : CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:A/VC:N/VI:H/VA:N/SC:N/SI:H/SA:N&#39;,
+        &#39;Affected   : 4.0.0–4.11.0, 3.0.0–3.4.6, 2.43.0–2.71.19 | Patched: v4.11.1, v3.4.7&#39;,
+        &#39;Impact     : Self-verifying uncontrolled email/phone via UpdateHumanUser API.&#39;,
+        &#39;Credit     : MhdAsfan (Finder) | Published Feb 25, 2026&#39;
+      ],
+      skills: [
+        &#39;Offensive  : Burp Suite, OWASP ZAP, Nuclei, FFUF, Subfinder, Amass, HTTPX, Nmap, SQLmap&#39;,
+        &#39;Focus      : OWASP Top 10, API Top 10, IAM/AuthZ, IDOR/BOLA, Business Logic, WAF Bypass&#39;,
+        &#39;Dev &amp; QA   : Python, Bash, JavaScript, React.js, Express.js, Django, PostgreSQL, Selenium, JMeter&#39;,
+        &#39;AI Stack   : LLM Fundamentals, Prompt Engineering, AI-Assisted Security Research, Claude, Gemini&#39;
+      ],
+      experience: [
+        &#39;[Mar 2026 – Nov 2026] Associate (Application Testing &amp; Security) — TCS, Hyderabad&#39;,
+        &#39;[Jan 2024 – Present ] Independent Security Researcher — Web &amp; API Security (Remote)&#39;,
+        &#39;[2024 – 2025        ] Cybersecurity Trainee (Ethical Hacking &amp; VAPT) — Bsoft &amp; Tata Forage&#39;
+      ],
+      achievements: [
+        &#39;• CVE-2026-27946 — High-Severity IAM/AuthZ vulnerability in ZITADEL&#39;,
+        &#39;• NASA Hall of Fame &amp; Letter of Recognition (Responsible Disclosure)&#39;,
+        &#39;• AWS Security Acknowledgement (Thanks)&#39;,
+        &#39;• Certifications: CNSP, CCEP, Google Cybersecurity, CCAO-F, Build with Gemini&#39;
+      ],
+      contact: [
+        &#39;Email    : muhammedasfan.p@gmail.com&#39;,
+        &#39;Phone    : +91 9946386724&#39;,
+        &#39;GitHub   : https://github.com/MhdAsfan&#39;,
+        &#39;LinkedIn : https://linkedin.com/in/mhdasfan&#39;,
+        &#39;Medium   : https://medium.com/@MuhammedAsfan&#39;
+      ],
+      neofetch: [
+        &#39;  asfan@portfolio&#39;,
+        &#39;  ---------------&#39;,
+        &#39;  OS       : Windows 11 + WSL2 / Kali Linux&#39;,
+        &#39;  Shell    : Bash / Python 3&#39;,
+        &#39;  CVE      : CVE-2026-27946 (ZITADEL · High)&#39;,
+        &#39;  HoF      : NASA &amp; AWS&#39;,
+        &#39;  Target   : VAPT / AppSec / API Security (UAE &amp; India)&#39;,
+        &#39;  Status   : Immediate Joiner&#39;
+      ]
+    };
+
+    function showToast(message) {
+      const toast = document.getElementById(&#39;toast&#39;);
+      const toastText = document.getElementById(&#39;toastText&#39;);
+      if (!toast || !toastText) return;
+      toastText.textContent = message;
+      toast.classList.remove(&#39;hidden&#39;);
+      toast.classList.add(&#39;flex&#39;);
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() =&gt; {
+        toast.classList.add(&#39;hidden&#39;);
+        toast.classList.remove(&#39;flex&#39;);
+      }, 2600);
+    }
+
+    function copyText(text, label) {
+      if (navigator.clipboard &amp;&amp; navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() =&gt; {
+          showToast(label || &#39;Copied to clipboard&#39;);
+        }).catch(() =&gt; fallbackCopy(text, label));
+      } else {
+        fallbackCopy(text, label);
+      }
+    }
+
+    function fallbackCopy(text, label) {
+      const ta = document.createElement(&#39;textarea&#39;);
+      ta.value = text;
+      ta.style.position = &#39;fixed&#39;;
+      ta.style.opacity = &#39;0&#39;;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand(&#39;copy&#39;);
+        showToast(label || &#39;Copied to clipboard&#39;);
+      } catch (e) {
+        showToast(&#39;Copy failed — please select manually&#39;);
+      }
+      document.body.removeChild(ta);
+    }
+
+    function renderSkills(filter) {
+      const grid = document.getElementById(&#39;skillsGrid&#39;);
+      if (!grid) return;
+      const filtered = filter === &#39;all&#39; ? SKILL_GROUPS : SKILL_GROUPS.filter(g =&gt; g.category === filter);
+      grid.innerHTML = filtered.map(group =&gt; `
+        &lt;div class=&quot;rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-obsidian-900 p-6&quot;&gt;
+          &lt;div class=&quot;flex items-center gap-2.5 mb-4&quot;&gt;
+            &lt;span class=&quot;w-8 h-8 rounded-lg border accent-soft flex items-center justify-center&quot;&gt;
+              &lt;i data-lucide=&quot;${group.icon}&quot; class=&quot;w-4 h-4&quot;&gt;&lt;/i&gt;
+            &lt;/span&gt;
+            &lt;h3 class=&quot;font-bold text-base text-slate-900 dark:text-white&quot;&gt;${group.title}&lt;/h3&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;flex flex-wrap gap-2&quot;&gt;
+            ${group.items.map(item =&gt; `
+              &lt;span class=&quot;px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-obsidian-800/90 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-slate-700/70&quot;&gt;
+                ${item}
+              &lt;/span&gt;
+            `).join(&#39;&#39;)}
+          &lt;/div&gt;
+        &lt;/div&gt;
+      `).join(&#39;&#39;);
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderProjects(filter) {
+      const grid = document.getElementById(&#39;projectsGrid&#39;);
+      if (!grid) return;
+      const filtered = filter === &#39;all&#39; ? PROJECTS : PROJECTS.filter(p =&gt; p.category === filter);
+      grid.innerHTML = filtered.map(project =&gt; `
+        &lt;article class=&quot;card-lift rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-obsidian-900 p-6 flex flex-col justify-between accent-border-hover&quot;&gt;
+          &lt;div&gt;
+            &lt;span class=&quot;font-mono text-[11px] px-2.5 py-1 rounded-md border accent-soft font-medium&quot;&gt;${project.badge}&lt;/span&gt;
+            &lt;h3 class=&quot;mt-3 text-lg font-bold text-slate-900 dark:text-white font-mono&quot;&gt;${project.title}&lt;/h3&gt;
+            &lt;dl class=&quot;mt-3 space-y-2 text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-relaxed&quot;&gt;
+              &lt;div&gt;&lt;dt class=&quot;inline font-semibold text-slate-900 dark:text-white&quot;&gt;Problem: &lt;/dt&gt;&lt;dd class=&quot;inline&quot;&gt;${project.problem}&lt;/dd&gt;&lt;/div&gt;
+              &lt;div&gt;&lt;dt class=&quot;inline font-semibold accent-text&quot;&gt;Action: &lt;/dt&gt;&lt;dd class=&quot;inline&quot;&gt;${project.action}&lt;/dd&gt;&lt;/div&gt;
+              &lt;div&gt;&lt;dt class=&quot;inline font-semibold text-sky-600 dark:text-sky-400&quot;&gt;Outcome: &lt;/dt&gt;&lt;dd class=&quot;inline&quot;&gt;${project.outcome}&lt;/dd&gt;&lt;/div&gt;
+            &lt;/dl&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;mt-5 pt-4 border-t border-slate-200/80 dark:border-slate-800 space-y-3&quot;&gt;
+            &lt;div class=&quot;flex flex-wrap gap-1.5&quot;&gt;
+              ${project.tags.map(tag =&gt; `&lt;span class=&quot;px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-obsidian-800 text-slate-600 dark:text-slate-300&quot;&gt;${tag}&lt;/span&gt;`).join(&#39;&#39;)}
+            &lt;/div&gt;
+            &lt;div class=&quot;flex items-center gap-3 text-xs font-semibold&quot;&gt;
+              &lt;a href=&quot;${project.repoUrl}&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot; class=&quot;inline-flex items-center gap-1 accent-text hover:underline&quot;&gt;
+                View on GitHub &lt;i data-lucide=&quot;arrow-up-right&quot; class=&quot;w-3.5 h-3.5&quot;&gt;&lt;/i&gt;
+              &lt;/a&gt;
+              ${project.secondaryUrl ? `
+                &lt;a href=&quot;${project.secondaryUrl}&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot; class=&quot;inline-flex items-center gap-1 text-sky-600 dark:text-sky-400 hover:underline&quot;&gt;
+                  ${project.secondaryLabel} &lt;i data-lucide=&quot;arrow-up-right&quot; class=&quot;w-3.5 h-3.5&quot;&gt;&lt;/i&gt;
+                &lt;/a&gt;
+              ` : &#39;&#39;}
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/article&gt;
+      `).join(&#39;&#39;);
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function appendTermLine(html) {
+      const out = document.getElementById(&#39;termOutput&#39;);
+      if (!out) return;
+      const div = document.createElement(&#39;div&#39;);
+      div.innerHTML = html;
+      out.appendChild(div);
+      out.scrollTop = out.scrollHeight;
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&amp;&lt;&gt;&quot;&#39;]/g, c =&gt; ({ &#39;&amp;&#39;: &#39;&amp;amp;&#39;, &#39;&lt;&#39;: &#39;&amp;lt;&#39;, &#39;&gt;&#39;: &#39;&amp;gt;&#39;, &#39;&quot;&#39;: &#39;&amp;quot;&#39;, &quot;&#39;&quot;: &#39;&amp;#39;&#39; }[c]));
+    }
+
+    function runTerminalCommand(rawCmd) {
+      const cmd = rawCmd.trim().toLowerCase();
+      if (!cmd) return;
+      if (cmd === &#39;clear&#39;) {
+        const out = document.getElementById(&#39;termOutput&#39;);
+        if (out) out.innerHTML = &#39;&#39;;
+        return;
+      }
+      appendTermLine(`&lt;span class=&quot;accent-text font-semibold&quot;&gt;asfan@portfolio:~$&lt;/span&gt; &lt;span class=&quot;text-white&quot;&gt;${escapeHtml(rawCmd.trim())}&lt;/span&gt;`);
+      const lines = TERMINAL_COMMANDS[cmd];
+      if (lines) {
+        appendTermLine(`&lt;pre class=&quot;whitespace-pre-wrap text-slate-300 pl-2 border-l border-slate-800&quot;&gt;${escapeHtml(lines.join(&#39;\n&#39;))}&lt;/pre&gt;`);
+      } else {
+        appendTermLine(`<span class="text-rose-400">Command not found: ${escapeHtml(cmd)}. Type 'help' to see available commands.</span>`);
+      }
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function initThemeAndAccent() {
+      let savedTheme = 'dark';
+      let savedAccent = 'emerald';
+      try {
+        savedTheme = localStorage.getItem('asfan_theme') || 'dark';
+        savedAccent = localStorage.getItem('asfan_accent') || 'emerald';
+      } catch (e) {}
+      document.documentElement.classList.toggle('dark', savedTheme === 'dark');
+      document.documentElement.setAttribute('data-accent', savedAccent);
+    }
+
+    // Lightweight animated network canvas in Hero
+    function initNetworkCanvas() {
+      const canvas = document.getElementById('netCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      let nodes = [];
+      let rafId = null;
+
+      function resize() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        canvas.width = rect.width;
+        canvas.height = rect.height;
+        const count = Math.min(34, Math.max(14, Math.floor(rect.width / 42)));
+        nodes = Array.from({ length: count }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: (Math.random() - 0.5) * 0.35,
+          r: Math.random() * 1.6 + 1.1
+        }));
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        const rgb = getComputedStyle(document.documentElement).getPropertyValue('--accent-rgb').trim() || '16, 185, 129';
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          n.x += n.vx;
+          n.y += n.vy;
+          if (n.x < 0 || n.x > canvas.width) n.vx *= -1;
+          if (n.y < 0 || n.y > canvas.height) n.vy *= -1;
+
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${rgb}, 0.55)`;
+          ctx.fill();
+
+          for (let j = i + 1; j < nodes.length; j++) {
+            const m = nodes[j];
+            const dx = n.x - m.x;
+            const dy = n.y - m.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 130) {
+              ctx.beginPath();
+              ctx.moveTo(n.x, n.y);
+              ctx.lineTo(m.x, m.y);
+              ctx.strokeStyle = `rgba(${rgb}, ${(1 - dist / 130) * 0.22})`;
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
+          }
         }
+        rafId = requestAnimationFrame(draw);
+      }
 
+      resize();
+      if (rafId) cancelAnimationFrame(rafId);
+      draw();
+      window.addEventListener('resize', resize);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initThemeAndAccent();
+      renderSkills('all');
+      renderProjects('all');
+      if (window.lucide) lucide.createIcons();
+      initNetworkCanvas();
+
+      // Typing role rotator (upgraded from original mhdasfan.github.io)
+      const typingEl = document.getElementById('typingRole');
+      if (typingEl) {
+        const phrases = [
+          'Cybersecurity Researcher · VAPT & API Security',
+          'Finder of CVE-2026-27946 · NASA & AWS Recognized',
+          'Web & REST API Security · Broken Access Control',
+          'Learning. Testing. Securing.'
+        ];
+        let pIdx = 0, cIdx = phrases[0].length, deleting = true;
+        function tickTyping() {
+          const phrase = phrases[pIdx];
+          if (!deleting) {
+            cIdx++;
+            typingEl.textContent = phrase.slice(0, cIdx);
+            if (cIdx === phrase.length) {
+              deleting = true;
+              setTimeout(tickTyping, 1800);
+              return;
+            }
+            setTimeout(tickTyping, 55);
+          } else {
+            cIdx--;
+            typingEl.textContent = phrase.slice(0, cIdx);
+            if (cIdx === 0) {
+              deleting = false;
+              pIdx = (pIdx + 1) % phrases.length;
+              setTimeout(tickTyping, 320);
+              return;
+            }
+            setTimeout(tickTyping, 28);
+          }
+        }
+        setTimeout(tickTyping, 2200);
+      }
+
+      // Smooth scroll-reveal for editorial cards
+      const revealEls = document.querySelectorAll('.reveal-el');
+      if ('IntersectionObserver' in window) {
+        const revObs = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              revObs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        revealEls.forEach(el => revObs.observe(el));
+      } else {
+        revealEls.forEach(el => el.classList.add('is-visible'));
+      }
+
+      // Seed interactive terminal
+      appendTermLine('<span class="text-slate-400">Welcome to Muhammed Asfan\'s interactive portfolio shell. Type <span class="text-white">help</span> or click a quick command below.</span>');
+      runTerminalCommand('neofetch');
+
+      // Theme toggle
+      document.getElementById('themeToggle').addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        try { localStorage.setItem('asfan_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+        showToast(isDark ? 'Switched to Dark theme' : 'Switched to Light theme');
+      });
+
+      // Accent palette switcher
+      const paletteToggle = document.getElementById('paletteToggle');
+      const paletteMenu = document.getElementById('paletteMenu');
+      paletteToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = !paletteMenu.classList.contains('hidden');
+        paletteMenu.classList.toggle('hidden');
+        paletteToggle.setAttribute('aria-expanded', String(!isOpen));
+      });
+      document.querySelectorAll('[data-accent-pick]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const accent = btn.dataset.accentPick;
+          document.documentElement.setAttribute('data-accent', accent);
+          try { localStorage.setItem('asfan_accent', accent); } catch (e) {}
+          paletteMenu.classList.add('hidden');
+          paletteToggle.setAttribute('aria-expanded', 'false');
+          showToast('Accent switched to ' + accent.charAt(0).toUpperCase() + accent.slice(1));
+        });
+      });
+      document.addEventListener('click', () => {
+        paletteMenu.classList.add('hidden');
+        paletteToggle.setAttribute('aria-expanded', 'false');
+      });
+
+      // Mobile menu toggle
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      mobileMenuBtn.addEventListener('click', () => {
+        const isOpen = !mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', String(!isOpen));
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      // Skill filter tabs
+      document.querySelectorAll('.skill-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.skill-tab').forEach(b => {
+            b.classList.remove('active', 'accent-bg', 'text-white');
+            b.classList.add('bg-slate-200/70', 'dark:bg-obsidian-800', 'text-slate-700', 'dark:text-slate-300');
+          });
+          btn.classList.add('active', 'accent-bg', 'text-white');
+          btn.classList.remove('bg-slate-200/70', 'dark:bg-obsidian-800', 'text-slate-700', 'dark:text-slate-300');
+          renderSkills(btn.dataset.skillFilter);
+        });
+      });
+
+      // Project filter tabs
+      document.querySelectorAll('.project-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.project-tab').forEach(b => {
+            b.classList.remove('active', 'accent-bg', 'text-white');
+            b.classList.add('bg-slate-200/70', 'dark:bg-obsidian-800', 'text-slate-700', 'dark:text-slate-300');
+          });
+          btn.classList.add('active', 'accent-bg', 'text-white');
+          btn.classList.remove('bg-slate-200/70', 'dark:bg-obsidian-800', 'text-slate-700', 'dark:text-slate-300');
+          renderProjects(btn.dataset.projectFilter);
+        });
+      });
+
+      // Terminal form & quick buttons
+      const termInput = document.getElementById('termInput');
+      document.getElementById('termForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        runTerminalCommand(termInput.value);
+        termInput.value = '';
+      });
+      document.querySelectorAll('.term-quick-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          runTerminalCommand(btn.dataset.cmd);
+          termInput.focus();
+        });
+      });
+      document.getElementById('clearTermBtn').addEventListener('click', () => runTerminalCommand('clear'));
+
+      // Copy buttons
+      document.getElementById('copyEmailHeroBtn').addEventListener('click', () => {
+        copyText('muhammedasfan.p@gmail.com', 'Email copied to clipboard');
+      });
+      document.querySelectorAll('.copy-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          copyText(btn.dataset.copy, 'Copied: ' + btn.dataset.copy);
+        });
+      });
+      document.getElementById('copyResumeContactBtn').addEventListener('click', () => {
+        copyText(
+          'Muhammed Asfan P | Cybersecurity Researcher (VAPT / AppSec)\nEmail: muhammedasfan.p@gmail.com | Phone: +91 9946386724\nLinkedIn: https://linkedin.com/in/mhdasfan | GitHub: https://github.com/MhdAsfan',
+          'Contact block copied'
+        );
+      });
+      document.getElementById('printPortfolioBtn').addEventListener('click', () => {
+        closeModal('resumeModal');
+        setTimeout(() => window.print(), 150);
+      });
+
+      // Modals
+      document.getElementById('openCveModalBtn').addEventListener('click', () => openModal('cveModal'));
+      document.getElementById('openResumeBtn').addEventListener('click', () => openModal('resumeModal'));
+      document.getElementById('mobileResumeBtn').addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        openModal('resumeModal');
+      });
+      document.querySelectorAll('[data-close-modal]').forEach(btn => {
+        btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+      });
+      ['cveModal', 'resumeModal'].forEach(id => {
+        const el = document.getElementById(id);
+        el.addEventListener('click', (e) => {
+          if (e.target === el) closeModal(id);
+        });
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeModal('cveModal');
+          closeModal('resumeModal');
+        }
+      });
+
+      // Contact form
+      document.getElementById('contactForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('senderName').value.trim();
+        const email = document.getElementById('senderEmail').value.trim();
+        const subject = document.getElementById('senderSubject').value.trim();
+        const message = document.getElementById('senderMessage').value.trim();
+        const fullBody = `Hi Asfan,\n\n${message}\n\nBest regards,\n${name} (${email})`;
+        copyText(fullBody, 'Message copied & opening email client...');
+        const mailto = `mailto:muhammedasfan.p@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(fullBody)}`;
+        window.location.href = mailto;
+      });
+
+      // Scroll progress & Back-to-top button
+      const progressEl = document.getElementById('scrollProgress');
+      const backToTop = document.getElementById('backToTop');
+      window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+        if (progressEl) progressEl.style.width = pct + '%';
+        if (backToTop) {
+          if (scrollTop > 400) {
+            backToTop.classList.remove('hidden');
+            backToTop.classList.add('flex');
+          } else {
+            backToTop.classList.add('hidden');
+            backToTop.classList.remove('flex');
+          }
+        }
+      }, { passive: true });
+      backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+      // Scroll-spy
+      const sections = document.querySelectorAll('section[id]');
+      const navLinks = document.querySelectorAll('.nav-link');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            navLinks.forEach(link => {
+              link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id);
+            });
+          }
+        });
+      }, { rootMargin: '-35% 0px -55% 0px' });
+      sections.forEach(sec => observer.observe(sec));
     });
-
-}, { threshold: 0.12 });
-
-document.querySelectorAll(".reveal").forEach(element => {
-    observer.observe(element);
-});
-
-
-// Back to top
-
-const topBtn = document.getElementById("topBtn");
-
-window.addEventListener("scroll", () => {
-
-    topBtn.style.display =
-        window.scrollY > 400 ? "block" : "none";
-
-});
-
-function scrollToTop() {
-
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
-
-}
-
-
-// Dynamic year
-
-document.getElementById("year").textContent =
-    new Date().getFullYear();
-
-</script>
-
-</body>
-</html>
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
